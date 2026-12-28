@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Devil's Advocate</title>
-<meta name="claude:search" content="Juego de misterio en pixel art: eres el padre Lucas Varela, el abogado del diablo del Vaticano, e investigas seis supuestos milagros en la Colombia de finales de los ochenta. Examinas escenas con lupa, luz UV, química y cámara, interrogas testigos con objeciones al estilo Ace Attorney y armas un tablero de deducciones con hilo rojo. Aventura gráfica de investigación y novela visual.">
+<meta name="claude:search" content="Juego de misterio en pixel art: eres el padre Lucas Varela, el abogado del diablo del Vaticano, e investigas seis supuestos milagros en la Colombia de finales de los ochenta. Examinas escenas con lupa, luz UV y química, interrogas testigos con objeciones al estilo Ace Attorney y armas un tablero de deducciones con hilo rojo. Aventura gráfica de investigación y novela visual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .loc:disabled{opacity:.4;cursor:not-allowed}
 .loc span{display:block;font:italic 400 12px 'EB Garamond';margin-top:2px;letter-spacing:0}
 .side{display:flex;flex-direction:column;gap:12px}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tool{background:linear-gradient(#3a221c,#22100e);border:1px solid #6a4a2a;border-radius:12px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font:700 12px/1.15 'PXF','Cinzel',serif;min-height:78px;box-shadow:inset 0 1px 0 #8a6a4a44}
 .tool svg{width:30px;height:30px;margin-bottom:2px}
 .tool em{font:italic 400 13px 'EB Garamond';color:var(--mute)}
@@ -341,6 +341,10 @@ body.px .hdr .pxi{width:136px;height:136px}.hdr svg{width:124px;height:124px}
 .zoom.t-kit img{box-shadow:0 0 0 5px #c8402e,0 0 0 7px #2a1010,0 10px 24px #000c}
 .zoom.t-cam{background:#f4f0e6;padding:6px 6px 24px;box-shadow:0 8px 20px #000c;transform:rotate(-2.5deg)}
 .zoom.t-cam .zl{bottom:4px;background:none;border:0;box-shadow:none;color:#2a1a0e;font-family:'Special Elite',monospace;font-weight:400}
+@media(max-width:860px){.zoom.t-cam{width:54%;z-index:8}}.zoom.t-cam img{animation:devel 1s ease-out}@keyframes devel{0%{filter:brightness(2.6) saturate(0)}100%{filter:none}}
+.gotph{animation:gotph .5s}@keyframes gotph{40%{transform:scale(1.12);filter:brightness(1.5)}}
+.ic.ph{overflow:hidden;padding:0}.ic.ph img{width:100%;height:100%;object-fit:cover;display:block}.ic.phuv img{filter:grayscale(1) brightness(.75) sepia(1) hue-rotate(205deg) saturate(3.4)}
+.pol .ic.ph{height:104px}.nb .ev .ic.ph{padding:4px 4px 12px;width:74px;height:78px}
 .zoom.t-uv img{box-shadow:0 0 0 3px #9b6bff,0 0 24px #9b6bff;filter:saturate(1.3)}
 .zoom .zok{position:absolute;right:-6px;top:-6px;width:28px;height:28px;border-radius:50%;background:#5a8a2a;color:#fff;font:700 15px/28px 'PXF',sans-serif;text-align:center;box-shadow:0 0 0 2px #1a0a08;animation:pop .4s;z-index:2}
 @keyframes zin{from{transform:scale(.3);opacity:0}}
@@ -437,7 +441,7 @@ body.px .hdr .pxi{width:136px;height:136px}.hdr svg{width:124px;height:124px}
   </div>
   <button class="tb gold" id="bStart" style="padding:12px 34px;font-size:16px">Abrir el caso</button>
   <div class="rules">
-    <div><b>1. Escena.</b> Investiga el lugar antes de que se acabe el tiempo. Cada acción gasta tiempo: lupa 10 min, cámara 10, luz UV 20, química 30. Cambiar de lugar es gratis. Puedes terminar antes si ya tienes lo que necesitas.</div><div style="display:none"><b>Reloj.</b> Cada acción en la escena gasta tiempo: mirar 10 min, cámara 10, lámpara UV 20, kit químico 30. Cambiar de lugar es gratis. Tienes hasta las seis.</div>
+    <div><b>1. Escena.</b> Investiga el lugar antes de que se acabe el tiempo. Cada acción gasta tiempo: lupa 10 min, luz UV 20, química 30. Si la lupa encuentra algo valioso, la foto se toma sola. Cambiar de lugar es gratis. Puedes terminar antes si ya tienes lo que necesitas.</div><div style="display:none"><b>Reloj.</b> Cada acción en la escena gasta tiempo: mirar 10 min, lámpara UV 20, kit químico 30. Cambiar de lugar es gratis. Tienes hasta las seis.</div>
     <div><b>2. Testigos.</b> Después interrogas a los testigos del caso. Cada uno tiene velas de paciencia: presionar gasta una y acusar con la prueba equivocada, dos.</div><div style="display:none"><b>Paciencia.</b> Cada testigo tiene sus velas. Presionarlo gasta una; acusarlo con la prueba equivocada, dos. Si se le acaban, deja de hablar.</div>
     <div><b>3. Dictamen.</b> Respondes las preguntas del obispo con tus pruebas y decides si hubo milagro. Cada conclusión equivocada te cuesta un sello de credibilidad.</div><div style="display:none"><b>Credibilidad.</b> En el dictamen, cada conclusión equivocada ante el obispo te cuesta un sello.</div>
   </div>
@@ -1077,14 +1081,14 @@ function objx(kind){let o=$('objx');if(!o){o=document.createElement('div');o.id=
   if(kind==='hold'){tone(659,.1,.08,'square');tone(880,.28,.08,'square',.09)}}
  if(kind!=='hold')lucasCut();TW.delay=kind==='hold'?650:1500;clearTimeout(objx.t);objx.t=setTimeout(()=>o.classList.remove('on'),kind==='hold'?800:1100)}
 /* ================= PISTAS DEL CARDENAL ================= */
-let HINTMAX=2;function hintMax(){return HINTMAX+(S.pzDone?1:0)}const TOOLN={mirar:'la lupa',uv:'la luz UV',kit:'el kit químico',cam:'la cámara'};
+let HINTMAX=2;function hintMax(){return HINTMAX+(S.pzDone?1:0)}const TOOLN={mirar:'la lupa',uv:'la luz UV',kit:'el kit químico'};
 function sceneOfEv(ev){for(const sc in R)for(const k in R[sc])for(const t in R[sc][k]){const r=R[sc][k][t];if(Array.isArray(r)&&r[0]===ev)return sc}return null}
 function hintFind(){
  if(S.phase===1){const order=[S.scene,...Object.keys(SCENES).filter(k=>k!==S.scene)];let lockC=null;
-  for(const sc of order){const lk=isLocked(sc);for(const k in R[sc]||{})for(const t of ['mirar','uv','kit','cam']){const r=R[sc][k][t];if(!Array.isArray(r))continue;const ev=r[0];if(!EV[ev]||EV[ev].f||S.found.has(ev))continue;
+  for(const sc of order){const lk=isLocked(sc);for(const k in R[sc]||{})for(const t of ['mirar','uv','kit']){const r=R[sc][k][t];if(!Array.isArray(r))continue;const ev=r[0];if(!EV[ev]||EV[ev].f||S.found.has(ev))continue;
    if(lk){if(!lockC&&C.lock)lockC=1;continue}
    return{sc,key:k,ev,txt:`«Padre: ${sc===S.scene?'aquí mismo, en':'vaya a'} la zona “${SCENES[sc].name}”, use ${TOOLN[t]} donde le dejé la marca morada. Ahí hay algo que todavía no ha visto.»`}}}
-  if(lockC&&C.lock){const ls=sceneOfEv(C.lock.ev);if(ls)for(const k in R[ls])for(const t of ['mirar','uv','kit','cam']){const r=R[ls][k][t];if(Array.isArray(r)&&r[0]===C.lock.ev)return{sc:ls,key:k,ev:r[0],txt:`«Hay un lugar que sigue cerrado para usted. La forma de entrar está en la zona “${SCENES[ls].name}”: use ${TOOLN[t]} donde le dejé la marca morada.»`}}}
+  if(lockC&&C.lock){const ls=sceneOfEv(C.lock.ev);if(ls)for(const k in R[ls])for(const t of ['mirar','uv','kit']){const r=R[ls][k][t];if(Array.isArray(r)&&r[0]===C.lock.ev)return{sc:ls,key:k,ev:r[0],txt:`«Hay un lugar que sigue cerrado para usted. La forma de entrar está en la zona “${SCENES[ls].name}”: use ${TOOLN[t]} donde le dejé la marca morada.»`}}}
   return{txt:'«En la escena ya encontró lo que podía encontrar. Lo que falta se lo van a dar los testigos: presiónelos cuando algo no le cuadre. Puede terminar la investigación.»'}}
  if(S.phase===2){let best=null;for(const w in WIT)WIT[w].st.forEach((s,i)=>{if(!s.c||S.contra.has(w+i)||S.pat[w]<=0)return;const have=S.found.has(s.c),sc=have?2:0;if(!best||sc>best.sc)best={w,i,s,sc,have}});
   if(!best)return{txt:'«Ya le sacó a los testigos todo lo que se podía. Es hora de armar el dictamen.»'};
@@ -1160,32 +1164,32 @@ let SCENES={
  sacristia:{name:'Sacristía',hs:{escritorio:[150,148,24],cajon:[150,186,14],papelera:[238,208,16],balde:[320,210,18],armario:[52,120,24]}},
  patio:{name:'Patio',hs:{tanque:[300,40,22],llave:[322,140,14],gotera:[292,222,18],muro:[70,130,24]}}
 };
-const COST={mirar:10,uv:20,kit:30,cam:10,move:0};
+const COST={mirar:10,uv:20,kit:30,move:0};
 let R={
  nave:{
-  rostro:{mirar:'La imagen tiene surcos rojizos en las mejillas, todavía húmedos. Los ojos de vidrio están intactos. Habría que analizar ese líquido.',uv:['uvrastro','Con la lámpara UV aparecen rastros brillantes. No salen de los lagrimales: bajan desde el cabello, desde detrás de la cabeza.'],kit:['analisis','Recoges una muestra con un hisopo. Reactivo de hemoglobina: negativo. Reactivo de hierro: positivo. Es agua con óxido de hierro, almagre. No es sangre.'],cam:'Fotografías el rostro. Sirve para el informe, pero por sí sola no prueba nada.'},
-  velas:{mirar:'Decenas de velas compradas a Doña Inés. Al lado, una alcancía repleta de billetes.',uv:'Nada brilla aquí.',kit:'Parafina común. Perdiste media hora.',cam:'Fotografías la alcancía. El milagro deja plata, eso es seguro.'},
-  techo:{mirar:'Una mancha vieja de humedad en el techo, pero seca y lejos de la imagen.',uv:'Nada.',kit:'Está seco. No hay nada que analizar.',cam:'Fotografías el techo seco. Si hay una gotera, no es aquí.'},
-  puerta:{mirar:'go',uv:'go',kit:'go',cam:'go'}
+  rostro:{mirar:'La imagen tiene surcos rojizos en las mejillas, todavía húmedos. Los ojos de vidrio están intactos. Habría que analizar ese líquido.',uv:['uvrastro','Con la lámpara UV aparecen rastros brillantes. No salen de los lagrimales: bajan desde el cabello, desde detrás de la cabeza.'],kit:['analisis','Recoges una muestra con un hisopo. Reactivo de hemoglobina: negativo. Reactivo de hierro: positivo. Es agua con óxido de hierro, almagre. No es sangre.']},
+  velas:{mirar:'Decenas de velas compradas a Doña Inés. Al lado, una alcancía repleta de billetes.',uv:'Nada brilla aquí.',kit:'Parafina común. Perdiste media hora.'},
+  techo:{mirar:'Una mancha vieja de humedad en el techo, pero seca y lejos de la imagen.',uv:'Nada.',kit:'Está seco. No hay nada que analizar.'},
+  puerta:{mirar:'go',uv:'go',kit:'go'}
  },
  camarin:{
-  nuca:{mirar:['hueco','Detrás de la imagen, en la nuca, hay un agujero de un centímetro. El polvo de yeso alrededor está fresco: lo hicieron hace poco.'],uv:['hueco','La nuca brilla como una antorcha bajo la luz UV. Hay un agujero pequeño por donde entra el líquido.'],kit:'Dentro del agujero hay restos de agua rojiza, igual a las lágrimas.',cam:'Fotografías el agujero para el informe.'},
-  cortina:{mirar:['manguera','Detrás de la cortina de terciopelo hay una manguera de caucho con una llave de paso. Sale del tubo del tanque y termina en la nuca de la imagen.'],uv:['manguera','La manguera brilla con el mismo residuo de las lágrimas. Sigues su recorrido hasta la nuca de la imagen.'],kit:'Agua rojiza en la punta de la manguera.',cam:'Fotografías la manguera escondida.'},
-  tubo:{mirar:'El tubo baja del tanque del campanario. Alguien le hizo una derivación nueva, con cinta aislante todavía brillante.',uv:'Huellas de dedos recientes sobre la cinta.',kit:'Agua limpia dentro del tubo.',cam:'Fotografías la derivación del tubo.'},
-  estante:{mirar:'Flores secas, estampitas y una caja de fósforos. Nada fuera de lo común.',uv:'Nada.',kit:'Nada que analizar.',cam:'Una foto más para el archivo.'}
+  nuca:{mirar:['hueco','Detrás de la imagen, en la nuca, hay un agujero de un centímetro. El polvo de yeso alrededor está fresco: lo hicieron hace poco.'],uv:['hueco','La nuca brilla como una antorcha bajo la luz UV. Hay un agujero pequeño por donde entra el líquido.'],kit:'Dentro del agujero hay restos de agua rojiza, igual a las lágrimas.'},
+  cortina:{mirar:['manguera','Detrás de la cortina de terciopelo hay una manguera de caucho con una llave de paso. Sale del tubo del tanque y termina en la nuca de la imagen.'],uv:['manguera','La manguera brilla con el mismo residuo de las lágrimas. Sigues su recorrido hasta la nuca de la imagen.'],kit:'Agua rojiza en la punta de la manguera.'},
+  tubo:{mirar:'El tubo baja del tanque del campanario. Alguien le hizo una derivación nueva, con cinta aislante todavía brillante.',uv:'Huellas de dedos recientes sobre la cinta.',kit:'Agua limpia dentro del tubo.'},
+  estante:{mirar:'Flores secas, estampitas y una caja de fósforos. Nada fuera de lo común.',uv:'Nada.',kit:'Nada que analizar.'}
  },
  sacristia:{
-  escritorio:{mirar:['carta','Entre papeles de la parroquia hay una carta de la diócesis: San Isidro cerrará en enero por falta de fieles. Tiene fecha de hace tres meses, una semana antes del primer llanto.'],uv:'Nada.',kit:'Tinta de máquina de escribir.',cam:'Fotografías los papeles del escritorio.'},
-  cajon:{mirar:['llave','En el cajón, entre rosarios viejos, hay una copia de la llave del camarín. Ahora puedes entrar detrás del altar.'],uv:'Nada.',kit:'Nada que analizar.',cam:'Fotografías el cajón.'},
-  papelera:{mirar:['recibo','En la papelera, arrugado, un recibo de la Ferretería El Tornillo: 3 metros de manguera y una llave de paso. Firma: E. Rincón.'],uv:'Nada.',kit:'Papel común.',cam:'Fotografías la papelera.'},
-  balde:{mirar:'Un balde con polvo rojo en el fondo. Habría que analizarlo.',uv:'El polvo no brilla, pero las paredes del balde tienen salpicaduras de agua.',kit:['almagre','Reactivo de hierro: positivo. Es almagre, óxido de hierro. El mismo componente de las lágrimas.'],cam:'Fotografías el balde.'},
-  armario:{mirar:'Casullas y estolas que huelen a naftalina.',uv:'Nada.',kit:'Naftalina.',cam:'Fotografías el armario.'}
+  escritorio:{mirar:['carta','Entre papeles de la parroquia hay una carta de la diócesis: San Isidro cerrará en enero por falta de fieles. Tiene fecha de hace tres meses, una semana antes del primer llanto.'],uv:'Nada.',kit:'Tinta de máquina de escribir.'},
+  cajon:{mirar:['llave','En el cajón, entre rosarios viejos, hay una copia de la llave del camarín. Ahora puedes entrar detrás del altar.'],uv:'Nada.',kit:'Nada que analizar.'},
+  papelera:{mirar:['recibo','En la papelera, arrugado, un recibo de la Ferretería El Tornillo: 3 metros de manguera y una llave de paso. Firma: E. Rincón.'],uv:'Nada.',kit:'Papel común.'},
+  balde:{mirar:'Un balde con polvo rojo en el fondo. Habría que analizarlo.',uv:'El polvo no brilla, pero las paredes del balde tienen salpicaduras de agua.',kit:['almagre','Reactivo de hierro: positivo. Es almagre, óxido de hierro. El mismo componente de las lágrimas.']},
+  armario:{mirar:'Casullas y estolas que huelen a naftalina.',uv:'Nada.',kit:'Naftalina.'}
  },
  patio:{
-  tanque:{mirar:'Un tanque de agua en lo alto del campanario. De él baja el tubo que entra a la iglesia.',uv:'Nada a esta distancia.',kit:'No alcanzas a tomar muestra.',cam:'Fotografías el tanque.'},
-  llave:{mirar:'La llave de paso principal del tanque. Julián la abre cada tarde.',uv:'Huellas recientes.',kit:'Óxido común.',cam:'Fotografías la llave.'},
-  gotera:{mirar:'El tanque gotea aquí, en el patio, lejos del altar. Habría que documentarlo con una foto.',uv:'Nada.',kit:'Agua limpia, sin rastro de rojo.',cam:['fotogotera','Fotografías la gotera y mides la distancia: quince metros hasta el altar. El techo sobre la imagen está seco.']},
-  muro:{mirar:'El muro de la iglesia, cubierto de musgo. La niebla baja del páramo a esta hora.',uv:'Nada.',kit:'Musgo.',cam:'Una foto del pueblo en la niebla.'}
+  tanque:{mirar:'Un tanque de agua en lo alto del campanario. De él baja el tubo que entra a la iglesia.',uv:'Nada a esta distancia.',kit:'No alcanzas a tomar muestra.'},
+  llave:{mirar:'La llave de paso principal del tanque. Julián la abre cada tarde.',uv:'Huellas recientes.',kit:'Óxido común.'},
+  gotera:{mirar:['fotogotera','El tanque gotea aquí, en el patio. Mides la distancia: quince metros hasta el altar. Y el techo sobre la imagen está seco.'],uv:'Nada.',kit:'Agua limpia, sin rastro de rojo.'},
+  muro:{mirar:'El muro de la iglesia, cubierto de musgo. La niebla baja del páramo a esta hora.',uv:'Nada.',kit:'Musgo.'}
  }
 };
 let WIT={
@@ -1213,8 +1217,7 @@ const S={scene:'nave',tool:'mirar',found:new Set(),contra:new Set(),pressed:new 
 const TOOLS=[
  {t:'mirar',n:'Lupa',svg:'<svg viewBox="0 0 30 30"><circle cx="12" cy="12" r="8" fill="#ffffff18" stroke="#d8b25a" stroke-width="2.5"/><path d="M18 18l8 8" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round"/></svg>'},
  {t:'uv',n:'Luz UV',svg:'<svg viewBox="0 0 30 30"><rect x="3" y="11" width="13" height="8" rx="2" fill="#6a5a7a"/><path d="M16 10l9-5v20l-9-5z" fill="#9b6bff"/><path d="M26 8l3-2M26 15h3M26 22l3 2" stroke="#c8a8ff" stroke-width="1.5"/></svg>'},
- {t:'kit',n:'Química',svg:'<svg viewBox="0 0 30 30"><path d="M11 3h8M13 3v9l-7 13h18l-7-13V3" fill="none" stroke="#d8b25a" stroke-width="2"/><path d="M8 21h14l2 4H6z" fill="#c2402e"/></svg>'},
- {t:'cam',n:'Cámara',svg:'<svg viewBox="0 0 30 30"><rect x="3" y="9" width="24" height="16" rx="3" fill="#5a4a3a"/><rect x="9" y="6" width="10" height="4" fill="#5a4a3a"/><circle cx="15" cy="17" r="5.5" fill="#1a1414" stroke="#d8b25a" stroke-width="2"/><rect x="21" y="11" width="4" height="2" fill="#f4efe4"/></svg>'}
+ {t:'kit',n:'Química',svg:'<svg viewBox="0 0 30 30"><path d="M11 3h8M13 3v9l-7 13h18l-7-13V3" fill="none" stroke="#d8b25a" stroke-width="2"/><path d="M8 21h14l2 4H6z" fill="#c2402e"/></svg>'}
 ];
 
 /* ---------------- ESCENAS ---------------- */
@@ -1377,9 +1380,9 @@ function renderTools(){$('stage').classList.toggle('uvmode',S.tool==='uv'&&S.pha
 function renderProg(){$('pEv').textContent=`Pruebas: ${evReal()} de ${EVCOUNT}`;$('pCt').textContent=`Contradicciones: ${S.contra.size}`}
 function log(h,t,newEv){$('log').innerHTML=`<div class="h">${esc(h)}</div><p>${esc(t)}</p>${newEv?`<span class="new">Nueva prueba: ${esc(EV[newEv].n)}</span>`:''}`;const sc=$('scap');if(sc){sc.innerHTML=`<b>${esc(h)}</b>${esc(t)}${newEv?`<br><span class="new">Nueva prueba: ${esc(EV[newEv].n)}</span>`:''}<i>Toca para ocultar</i>`;sc.classList.toggle('off',S.phase!==1||$('title').classList.contains('on'));sc.scrollTop=0}}
 function evPop(k){const e=EV[k];if(!e)return;let d=$('evpop');if(!d){d=document.createElement('div');d.id='evpop';document.body.appendChild(d);d.addEventListener('click',()=>d.classList.remove('on'))}
- d.innerHTML=`<div class="ep"><span class="ic"><svg viewBox="0 0 34 34">${ICON[e.ic]}</svg></span><div><small>NUEVA PRUEBA</small><b>${esc(e.n)}</b><em>Anotada en el cuaderno · ${evReal()} de ${EVCOUNT}</em></div></div>`;d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(evPop.t);evPop.t=setTimeout(()=>d.classList.remove('on'),2700)}
+ d.innerHTML=`<div class="ep">${evIc(k)}<div><small>NUEVA PRUEBA</small><b>${esc(e.n)}</b><em>Anotada en el cuaderno · ${evReal()} de ${EVCOUNT}</em></div></div>`;d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(evPop.t);evPop.t=setTimeout(()=>d.classList.remove('on'),2700)}
 function renderExpBadge(){const b=$('bExp');if(!b)return;const n=S.newEv||0;b.innerHTML='Expediente'+(n?`<b class="nb2">${n}</b>`:'')}
-function gain(k){if(S.found.has(k))return false;S.found.add(k);onGain(k);S.newEv=(S.newEv||0)+1;renderExpBadge();setTimeout(()=>evPop(k),S.phase===1?150:2600);if(k==='llave')S.unlocked=true;snd.found();renderProg();return true}
+function gain(k){if(S.found.has(k))return false;S.found.add(k);onGain(k);S.newEv=(S.newEv||0)+1;renderExpBadge();setTimeout(()=>ZM.ph?setTimeout(()=>evPop(k),2750):evPop(k),S.phase===1?150:2600);if(k==='llave')S.unlocked=true;snd.found();renderProg();return true}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1100)}
 function spend(min){S.m=Math.min(END-START,S.m+min);toast('+'+min+' min');tick(Math.min(6,Math.round(min/5)));renderWatch();const left=END-START-S.m;
  S.wl=S.wl||999;const th=[10,20,30,60].find(x=>left>0&&left<=x&&x<S.wl);if(th){S.wl=th;warn(left<=10?'Última acción: te quedan 10 minutos':left<=20?`¡Ojo! Te quedan ${left} minutos: una o dos acciones más`:`Quedan ${left} minutos`)}}
@@ -1398,14 +1401,15 @@ $('stage').addEventListener('click',e=>{const h=e.target.closest('.hs');if(!h||S
  if(r==='luz'){openLuz();return}
  if(r==='enc'){openEnc();return}
  if(r==='pz'){openPz();return}
+ if(S.done.has(id)&&Array.isArray(r)&&!S.found.has(r[0])){zoomShow(key,tool,true);gain(r[0]);log(label,r[1],r[0]);if(tool==='mirar')photoSnap(key,r[0]);renderStage();return}
  if(S.done.has(id)){const txt=Array.isArray(r)?r[1]:r;zoomShow(key,tool,Array.isArray(r)&&S.found.has(r[0]));log(label+' (ya revisado)',txt||'No encuentras nada útil.');snd.click();return}
  const c=COST[tool],left=END-START-S.m;if(c>left){log('No alcanza el tiempo',`Esto toma ${c} minutos y solo quedan ${left}. Elige otra herramienta o ve al dictamen.`);snd.bad();return}
  S.busy=true;S.done.add(id);S.seen.add(S.scene+'.'+key);zoomShow(key,tool,false);const[x,y]=SCENES[S.scene].hs[key];
- const col={mirar:'#f3dc98',uv:'#b89aff',kit:'#ff8a6a',cam:'#ffffff'}[tool];$('work').innerHTML=`<g class="working"><circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="20 80"/></g>`;
- if(tool==='cam'){snd.shutter();const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}if(tool==='kit')snd.bubble();
- log(label,{mirar:'Examinas de cerca...',uv:'Apagas las velas cercanas y enciendes la lámpara...',kit:'Preparas los reactivos y esperas la reacción...',cam:'Encuadras y disparas...'}[tool]);
- if(C.actFlags[id])S.flags.add(C.actFlags[id]);
- spend(c);setTimeout(()=>{S.busy=false;if(Array.isArray(r)){const nw=gain(r[0]);if(nw)zoomMark();log(label,r[1],nw?r[0]:null)}else{log(label,r||'No encuentras nada útil con esa herramienta.')}renderStage();renderProg();checkClose()},tool==='kit'?1300:800)});
+ const col={mirar:'#f3dc98',uv:'#b89aff',kit:'#ff8a6a'}[tool];$('work').innerHTML=`<g class="working"><circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="20 80"/></g>`;
+ if(tool==='kit')snd.bubble();
+ log(label,{mirar:'Examinas de cerca...',uv:'Apagas las velas cercanas y enciendes la lámpara...',kit:'Preparas los reactivos y esperas la reacción...'}[tool]);
+ const nf=C.actFlags[id]&&!S.flags.has(C.actFlags[id]);if(nf)S.flags.add(C.actFlags[id]);
+ spend(c);setTimeout(()=>{S.busy=false;if(Array.isArray(r)){const nw=gain(r[0]);if(nw){zoomMark();if(tool==='mirar')photoSnap(key,r[0])}log(label,r[1],nw?r[0]:null)}else{log(label,r||'No encuentras nada útil con esa herramienta.');if(nf&&tool==='mirar')photoSnap(key,null)}renderStage();renderProg();checkClose()},tool==='kit'?1300:800)});
 function goTo(l){if(S.busy||S.closed||l===S.scene)return;zoomHide();S.scene=l;renderStage();const sw=$('svgw');sw.classList.remove('fadein');void sw.offsetWidth;sw.classList.add('fadein');
  log(SCENES[l].name,C.sceneIntro[l]);checkClose()}
 $('scap').addEventListener('click',()=>$('scap').classList.add('off'));
@@ -1420,7 +1424,7 @@ function openM(html){$('ms').classList.remove('wide','iqfull');$('ms').innerHTML
 function closeM(){pzPause();$('m').classList.remove('on');if($('ms').classList.contains('iqfull')){twStop();$('ms').innerHTML=''}$('ms').classList.remove('wide','iqfull')}
 $('m').addEventListener('click',e=>{if(e.target.id==='m')closeM()});
 function evList(pick,nb){const ks=Object.keys(EV).filter(k=>S.found.has(k));if(!ks.length)return nb?'':'<p>Todavía no tienes pruebas. Examina la escena con tus herramientas.</p>';
- return ks.map(k=>`<button class="ev${pick?' pick':''}" data-e="${k}"><span class="ic"><svg viewBox="0 0 34 34">${ICON[EV[k].ic]}</svg></span><span><b>${esc(EV[k].n)}</b><span>${esc(EV[k].d)}</span>${nb&&S.fat&&S.fat[k]!=null?`<i class="nbt">Anotado a las ${fmt(S.fat[k])}</i>`:''}</span></button>`).join('')}
+ return ks.map(k=>`<button class="ev${pick?' pick':''}" data-e="${k}">${evIc(k)}<span><b>${esc(EV[k].n)}</b><span>${esc(EV[k].d)}</span>${nb&&S.fat&&S.fat[k]!=null?`<i class="nbt">Anotado a las ${fmt(S.fat[k])}</i>`:''}</span></button>`).join('')}
 const patH=k=>`<span class="pat">${Array.from({length:S.pm&&S.pm[k]||WIT[k].pat},(_,i)=>`<i class="${i<S.pat[k]?'':'off'}"></i>`).join('')}</span>`;
 $('bExp').addEventListener('click',()=>{au();snd.click();S.newEv=0;renderExpBadge();openM(`<div class="nb"><div class="nbh"><h2>Cuaderno del padre Lucas</h2><p>Caso ${CI+1}: ${esc(CHAPS[CI].t)} · ${evReal()} de ${EVCOUNT} pruebas</p></div>${evList(false,true)}${'<div class="evq"><span>?</span><em>Prueba sin descubrir</em></div>'.repeat(Math.max(0,EVCOUNT-evReal()))}</div>${S.phase>=2?`<div class="nb"><div class="nbh"><h2>Testimonios</h2><p>Lo que ha dicho cada testigo hasta ahora</p></div>${Object.keys(WIT).map(w=>`<details class="hwit"><summary>${esc(WIT[w].n)}</summary>${histHtml(w)}</details>`).join('')}</div>`:''}<div class="row"><span class="sp"></span><button class="tb gold" data-x="close">Cerrar</button></div>`)});
 $('bWit').addEventListener('click',()=>{au();snd.click();witList()});
@@ -1431,7 +1435,7 @@ const TUT=[
  {h:'Cómo interrogar',p:'Cada testigo te da varias <b>declaraciones</b>. Algunas son verdad y otras esconden una mentira. Muévete entre ellas con <b>Anterior</b> y <b>Siguiente</b> y léelas con cuidado.',v:`<div class="stmt" style="font-size:16px;min-height:0"><span class="n">DECLARACIÓN 1 DE 3</span>“Yo estuve en la plaza toda la tarde.”</div><div class="row" style="margin-top:8px"><span class="tb" style="opacity:.6">Anterior</span><span class="sp"></span><span class="tb" style="box-shadow:0 0 0 2px #d8b25a">Siguiente</span></div>`},
  {h:'Presionar',p:'<b>Presiona</b> para pedir más detalles. Si la declaración esconde una mentira, el testigo desvía la mirada y aparece la marca <b>ALGO NO CUADRA</b>: ahí es donde debes atacar. A veces también suelta información nueva o una prueba.<br><br>Presionar gasta <b>1 vela</b> de su paciencia, solo la primera vez en cada declaración. Volver a leer lo que ya dijo es gratis.',v:`<div class="row" style="margin-top:0"><span class="tb" style="box-shadow:0 0 0 2px #d8b25a">Presionar · 1 vela</span><span class="tb gold" style="opacity:.5">Presentar prueba</span></div><div class="reply"><i>“Bueno... en realidad salí un rato a las cinco.”</i><div class="sus">Desvía la mirada. Algo no cuadra en esta declaración.</div></div>`},
  {h:'Presentar una prueba',p:'Cuando tengas algo que <b>demuestre que la declaración es falsa</b>, preséntalo. La respuesta tiene tres colores:<br><b style="color:#8ac04a">Verde:</b> es la prueba justa. Cae en su contradicción y no pierde paciencia.<br><b style="color:#e0b030">Amarillo:</b> tiene relación pero no basta. Te da una pista de lo que falta y pierde <b>1 vela</b>.<br><b style="color:#e8503a">Rojo:</b> no tiene nada que ver. Se molesta y pierde <b>2 velas</b>.',v:`<div class="stmt ok" style="font-size:16px;min-height:0"><span class="n">DECLARACIÓN</span>“Yo estuve en la plaza toda la tarde.”<span class="tag">CONTRADICCIÓN</span></div><div class="reply"><b>¡Objeción!</b> Presentas: Recibo del almacén, 4:30 p.m.</div>`},
- {h:'De dónde salen las pruebas',p:'Las pruebas salen de dos lados:<br>1. <b>Investigando la escena</b> con la lupa, la luz UV, la química y la cámara.<br>2. <b>Presionando a los testigos</b>: lo que uno cuenta puede servir para desmentir a otro.<br><br>Algunos testigos no se quiebran con una sola mentira expuesta. Si los acorralas con varias contradicciones, pueden terminar confesando.<br><br>Si a un testigo se le acaban las velas, ya no te habla más. Piensa antes de acusar.',v:`<div style="display:flex;gap:8px;align-items:center;justify-content:center;font:700 13px Cinzel;color:#f3dc98;flex-wrap:wrap"><span class="tb">Escena</span><span>+</span><span class="tb">Otros testigos</span><span>=</span><span class="tb gold">Pruebas</span></div><div class="small" style="text-align:center;margin-top:8px">Paciencia <span class="pat"><i></i><i></i><i class="off"></i></span></div>`}
+ {h:'De dónde salen las pruebas',p:'Las pruebas salen de dos lados:<br>1. <b>Investigando la escena</b> con la lupa, la luz UV y la química.<br>2. <b>Presionando a los testigos</b>: lo que uno cuenta puede servir para desmentir a otro.<br><br>Algunos testigos no se quiebran con una sola mentira expuesta. Si los acorralas con varias contradicciones, pueden terminar confesando.<br><br>Si a un testigo se le acaban las velas, ya no te habla más. Piensa antes de acusar.',v:`<div style="display:flex;gap:8px;align-items:center;justify-content:center;font:700 13px Cinzel;color:#f3dc98;flex-wrap:wrap"><span class="tb">Escena</span><span>+</span><span class="tb">Otros testigos</span><span>=</span><span class="tb gold">Pruebas</span></div><div class="small" style="text-align:center;margin-top:8px">Paciencia <span class="pat"><i></i><i></i><i class="off"></i></span></div>`}
 ];
 let tutI=-1,tutSeen=false;try{tutSeen=localStorage.getItem('da_tut')==='1'}catch(e){}
 function tutShow(){const t=TUT[tutI];openM(`<div class="small" style="letter-spacing:.06em;font-family:Cinzel">TUTORIAL · ${tutI+1} DE ${TUT.length}</div><h2>${t.h}</h2><div style="background:#170a09;border:1px dashed #6a4a2a;border-radius:10px;padding:12px;margin:8px 0 14px">${t.v}</div><p style="margin:0">${t.p}</p>
@@ -1518,7 +1522,7 @@ function dicAnswer(){const d=DIC[DQ.i];if(DQ.opt===d.a&&d.e.includes(DQ.ev)){snd
 let SECRETS=[
  {k:'confesion',n:'La confesión',d:'Hiciste que el padre Ernesto confesara.',h:'Hay alguien que podría quebrarse si lo acorralas lo suficiente.'},
  {k:'apurado',n:'Visto en el camarín',d:'Doña Inés vio al padre salir apurado del camarín antes de misa.',h:'Una testigo vio algo antes de la misa y no lo ha contado.'},
- {k:'alcancia',n:'La alcancía',d:'Fotografiaste la alcancía repleta junto a las velas.',h:'Alguien está ganando plata con el milagro. Documéntalo.'},
+ {k:'alcancia',n:'La alcancía',d:'Viste la alcancía repleta junto a las velas.',h:'Alguien está ganando plata con el milagro. Mira cerca de las velas.'},
  {k:'huellas',n:'Huellas en la cinta',d:'La luz UV mostró huellas recientes en la derivación del tubo.',h:'La cinta aislante del camarín guarda algo que solo se ve con otra luz.'},
  {k:'salpicaduras',n:'Salpicaduras',d:'El balde tenía salpicaduras de agua: alguien mezcló el almagre ahí.',h:'El balde de la sacristía tiene más que contar bajo otra luz.'},
  {k:'todas',n:'Todas las mentiras',d:'Expusiste las siete contradicciones de los testigos.',h:'Todavía hay declaraciones que no cuadran.'},
@@ -1756,7 +1760,7 @@ const CASE2={
  gameOver:'Demasiadas conclusiones sin fundamento. El obispo te agradece tus servicios y llama a otro promotor. Cada sábado, Tomasito sigue caminando sobre las brasas.',
  summary:'Tomás no se quema por física: carbón de ceiba liviano, una capa gruesa de ceniza, pies mojados y pasos rápidos. La brasa de la mano es una piedra pintada y el agua de la Candelaria, agua del río con anilina. Su tío Aníbal montó el espectáculo para ganar plata, aunque el niño sí se quemaba.',
  next:'Siguiente: Capítulo 3, El agua de la quebrada (Barichara, 1988).',
- actFlags:{'cuarto.ropa.uv':'fosfo','cuarto.dibujo.mirar':'bombero'},pressFlags:{'tomas2':'dolor'},
+ actFlags:{'plazam.botellas.uv':'fosfo','cuarto.dibujo.mirar':'bombero'},pressFlags:{'tomas2':'dolor'},
  EV:{
   ceniza:{n:'Capa de ceniza',d:'La ceniza sobre las brasas es fina y tiene dos dedos de grosor. Frena el paso del calor a los pies.',ic:'bucket'},
   pasos:{n:'Foto de las huellas',d:'Solo cuatro pisadas largas en la fosa. Quien cruza lo hace rápido y sin detenerse.',ic:'photo'},
@@ -1779,28 +1783,28 @@ const CASE2={
  },
  R:{
   plazam:{
-   fosa:{mirar:'Las brasas de anoche ya son ceniza. La capa es gruesa, casi dos dedos. Valdría la pena analizarla y documentar las huellas.',uv:'Nada brilla en la ceniza.',kit:['ceniza','Analizas la ceniza: es fina y muy aislante. Una capa así frena el paso del calor de las brasas a la piel.'],cam:['pasos','Fotografías las huellas de anoche: solo cuatro pisadas largas y separadas. Quien cruzó lo hizo rápido y sin detenerse.']},
-   tinaja:{mirar:['pies','Junto a la fosa hay una tinaja con agua. El barro alrededor está pisoteado por pies descalzos: alguien se moja los pies justo antes de cruzar.'],uv:['pies','Bajo la luz UV se ven huellas húmedas que van de la tinaja directo a la fosa.'],kit:'Agua del río, nada más.',cam:'Fotografías la tinaja.'},
-   afiche:{mirar:['afiche','Un afiche pegado en la pared: "Tomasito, el niño del fuego. Funciones sábados y domingos a las siete. Entrada: 200 pesos."'],uv:'Nada.',kit:'Engrudo de harina.',cam:'Fotografías el afiche.'},
-   botellas:{mirar:'Botellas con agua azulada y una etiqueta: "Agua de la Candelaria. Protege del fuego. 500 pesos."',uv:'El agua brilla un poco bajo la luz UV. Tiene algo agregado.',kit:['agua','Analizas una botella: agua de río con anilina azul. No tiene nada especial.'],cam:'Fotografías la mesa. Debajo hay una caja llena de billetes.'}
+   fosa:{mirar:['pasos','Las brasas de anoche ya son ceniza, una capa gruesa que valdría la pena analizar. Encima quedaron las huellas: solo cuatro pisadas largas y separadas. Quien cruzó lo hizo rápido y sin detenerse.'],uv:'Nada brilla en la ceniza.',kit:['ceniza','Analizas la ceniza: es fina y muy aislante. Una capa así frena el paso del calor de las brasas a la piel.']},
+   tinaja:{mirar:['pies','Junto a la fosa hay una tinaja con agua. El barro alrededor está pisoteado por pies descalzos: alguien se moja los pies justo antes de cruzar.'],uv:['pies','Bajo la luz UV se ven huellas húmedas que van de la tinaja directo a la fosa.'],kit:'Agua del río, nada más.'},
+   afiche:{mirar:['afiche','Un afiche pegado en la pared: "Tomasito, el niño del fuego. Funciones sábados y domingos a las siete. Entrada: 200 pesos."'],uv:'Nada.',kit:'Engrudo de harina.'},
+   botellas:{mirar:'Botellas con agua azulada y una etiqueta: "Agua de la Candelaria. Protege del fuego. 500 pesos."',uv:'El agua brilla un poco bajo la luz UV. Tiene algo agregado.',kit:['agua','Analizas una botella: agua de río con anilina azul. No tiene nada especial.']}
   },
   patioa:{
-   sacos:{mirar:['carbon','Sacos de carbón marcados "CEIBA". Es carbón de madera liviana y porosa: guarda mucho menos calor que el de guayacán.'],uv:'Nada.',kit:['carbon','La densidad es muy baja: carbón de ceiba, liviano y poroso.'],cam:'Fotografías los sacos.'},
-   baul:{mirar:['cuaderno','Dentro del baúl hay un cuaderno con la letra de Aníbal: "Carbón de ceiba. Ceniza de dos dedos. Pies mojados en la tinaja. Cuatro pasos firmes, nunca parar."'],uv:'Nada.',kit:'Madera vieja.',cam:'Fotografías el baúl.'},
-   fosa:{mirar:'exp',uv:'exp',kit:'exp',cam:'exp'},
-   gallinero:{mirar:'Gallinas y un gallo fino. Nada que ver con el caso.',uv:'Nada.',kit:'Nada que analizar.',cam:'Una foto del gallo.'}
+   sacos:{mirar:['carbon','Sacos de carbón marcados "CEIBA". Es carbón de madera liviana y porosa: guarda mucho menos calor que el de guayacán.'],uv:'Nada.',kit:['carbon','La densidad es muy baja: carbón de ceiba, liviano y poroso.']},
+   baul:{mirar:['cuaderno','Dentro del baúl hay un cuaderno con la letra de Aníbal: "Carbón de ceiba. Ceniza de dos dedos. Pies mojados en la tinaja. Cuatro pasos firmes, nunca parar."'],uv:'Nada.',kit:'Madera vieja.'},
+   fosa:{mirar:'exp',uv:'exp',kit:'exp'},
+   gallinero:{mirar:'Gallinas y un gallo fino. Nada que ver con el caso.',uv:'Nada.',kit:'Nada que analizar.'}
   },
   cuarto:{
-   mesita:{mirar:['pomada','En la mesita hay un frasco de pomada de sábila y gasas con manchas amarillas. Alguien en esta casa cura quemaduras.'],uv:'Nada.',kit:['pomada','Las gasas tienen restos de piel quemada. Son quemaduras recientes.'],cam:'Fotografías la mesita.'},
-   ropa:{mirar:['piedra','El pantalón de la función huele a humo. En el bolsillo hay una piedra pómez pintada de rojo: es la "brasa" que Tomás levanta en la mano.'],uv:['piedra','Algo brilla en el bolsillo: una piedra pómez pintada de rojo con pintura fosforescente. De noche parece una brasa viva.'],kit:'Hollín común en la tela.',cam:'Fotografías la ropa.'},
-   hamaca:{mirar:'La hamaca de Tomás. Debajo hay unas chanclas pequeñas con las suelas gastadas.',uv:'Nada.',kit:'Nada.',cam:'Fotografías la hamaca.'},
-   dibujo:{mirar:'Un dibujo hecho con crayolas: un carro de bomberos y un niño con casco. Abajo dice: "Cuando grande, bombero".',uv:'Nada.',kit:'Crayola.',cam:'Fotografías el dibujo.'}
+   mesita:{mirar:['pomada','En la mesita hay un frasco de pomada de sábila y gasas con manchas amarillas. Alguien en esta casa cura quemaduras.'],uv:'Nada.',kit:['pomada','Las gasas tienen restos de piel quemada. Son quemaduras recientes.']},
+   ropa:{mirar:'El pantalón de la función huele a humo. En el bolsillo hay una piedra roja y muy liviana. De día parece una piedra cualquiera. ¿Cómo se verá en la oscuridad?',uv:['piedra','Apagas la lámpara y el bolsillo se enciende: es una piedra pómez pintada de rojo con pintura fosforescente. De noche parece una brasa viva. Es la que Tomás levanta en la mano.'],kit:'Hollín común en la tela.'},
+   hamaca:{mirar:'La hamaca de Tomás. Debajo hay unas chanclas pequeñas con las suelas gastadas.',uv:'Nada.',kit:'Nada.'},
+   dibujo:{mirar:'Un dibujo hecho con crayolas: un carro de bomberos y un niño con casco. Abajo dice: "Cuando grande, bombero".',uv:'Nada.',kit:'Crayola.'}
   },
   muelle:{
-   barril:{mirar:'Un barril de lata con agua del río teñida de azul y un embudo encima.',uv:'El agua brilla levemente.',kit:['agua','Agua del río con anilina azul. De aquí salen las botellas de "agua de la Candelaria".'],cam:'Fotografías el barril.'},
-   cajas:{mirar:'Cajas con botellas vacías y un rollo de etiquetas: "Agua de la Candelaria".',uv:'Nada.',kit:'Vidrio.',cam:'Fotografías las cajas listas para llenar.'},
-   canoa:{mirar:'La canoa de Aníbal. Adentro hay otro saco de carbón de ceiba de la carbonería de Ramiro.',uv:'Nada.',kit:'Carbón.',cam:'Fotografías la canoa.'},
-   rio:{mirar:'El Magdalena baja ancho y lento. Del otro lado, la ciénaga se pierde en la neblina.',uv:'Nada.',kit:'Agua turbia.',cam:'Una foto del atardecer sobre el río.'}
+   barril:{mirar:'Un barril de lata con agua del río teñida de azul y un embudo encima.',uv:'El agua brilla levemente.',kit:['agua','Agua del río con anilina azul. De aquí salen las botellas de "agua de la Candelaria".']},
+   cajas:{mirar:'Cajas con botellas vacías y un rollo de etiquetas: "Agua de la Candelaria".',uv:'Nada.',kit:'Vidrio.'},
+   canoa:{mirar:'La canoa de Aníbal. Adentro hay otro saco de carbón de ceiba de la carbonería de Ramiro.',uv:'Nada.',kit:'Carbón.'},
+   rio:{mirar:'El Magdalena baja ancho y lento. Del otro lado, la ciénaga se pierde en la neblina.',uv:'Nada.',kit:'Agua turbia.'}
   }
  },
  WIT:{
@@ -1831,7 +1835,7 @@ const CASE2={
   {k:'confesion',n:'La confesión',d:'Hiciste que Aníbal confesara que el niño se quemaba.',h:'Alguien esconde algo más grave que un truco. Acorrálalo.'},
   {k:'dolor',n:'Lo que calla Tomás',d:'Tomás admitió que le duelen los pies en la noche.',h:'El niño dice que le gusta hacerlo. ¿Es toda la verdad?'},
   {k:'primer',n:'Al primer intento',d:'Hiciste el experimento bien a la primera.',h:'Con las pistas correctas, el experimento sale al primer intento.'},
-  {k:'fosfo',n:'Brasa fosforescente',d:'La luz UV mostró la pintura fosforescente de la piedra.',h:'La ropa de la función guarda algo que brilla con otra luz.'},
+  {k:'fosfo',n:'Agua que brilla',d:'La luz UV mostró que el agua de la Candelaria tiene algo agregado.',h:'En la mesa de ventas hay algo que brilla con otra luz.'},
   {k:'bombero',n:'Cuando grande',d:'Encontraste el dibujo de Tomás: quiere ser bombero.',h:'En el cuarto de Tomás hay algo que dice mucho de él.'},
   {k:'todas',n:'Todas las mentiras',d:'Expusiste todas las contradicciones de los testigos.',h:'Todavía hay declaraciones que no cuadran.'},
   {k:'limpio',n:'Interrogatorio limpio',d:'Ningún testigo perdió paciencia por una prueba equivocada.',h:'Acusa solo cuando estés seguro.'},
@@ -1878,7 +1882,7 @@ const CASE1={key:'da_c1',first:'nave',start:14*60,end:18*60,evName:'la misa',ear
  gameOver:'Demasiadas conclusiones sin fundamento. El obispo te agradece tus servicios y llama a otro promotor. La imagen sigue llorando cada domingo a las seis.',
  summary:'Las lágrimas eran agua con almagre, llevada por una manguera escondida hasta la nuca de la imagen. El padre Ernesto lo montó para salvar su parroquia.',
  next:'Siguiente: Capítulo 2, El niño que no se quema (Mompox, 1988).',
- actFlags:{'nave.velas.cam':'alcancia','camarin.tubo.uv':'huellas','sacristia.balde.uv':'salpicaduras'},pressFlags:{'ines0':'apurado'},
+ actFlags:{'nave.velas.mirar':'alcancia','camarin.tubo.uv':'huellas','sacristia.balde.uv':'salpicaduras'},pressFlags:{'ines0':'apurado'},
  EV,EVCOUNT,SCENES,R,WIT,DIC,SECRETS,INTRO,OUTRO};
 WIT.ernesto.st[3].confYes='Iban a cerrarla, padre. Cuarenta años de mi vida en esta iglesia. Bauticé a medio pueblo aquí... Sí, fui yo. La manguera, el almagre, todo. Solo quería que la gente volviera.';
 WIT.ernesto.st[3].confNo='Eso no prueba nada. Las cartas se escriben y se olvidan.';
@@ -1951,7 +1955,7 @@ const CASE3={
  gameOver:'Demasiadas conclusiones sin fundamento. El obispo te agradece tus servicios y llama a otro promotor. El pozo sigue cobrando entrada a los enfermos.',
  summary:'Doña Carmenza nunca tuvo cáncer. La biopsia era de otra paciente con el mismo apellido. Tenía una úlcera, y se curó con la ranitidina que su hija Lucía le echaba al café. El doctor Prada alteró la historia clínica para tapar su error.',
  next:'Siguiente: Capítulo 4, Las heridas de sor Clara (Popayán, 1989).',
- actFlags:{'pozo.exvotos.cam':'muletas'},pressFlags:{'carmenza1':'tecito','lucia1':'segunda'},
+ actFlags:{'pozo.exvotos.mirar':'muletas'},pressFlags:{'carmenza1':'tecito','lucia1':'segunda'},
  EV:{
   agua:{n:'Análisis del agua',d:'Agua común de quebrada, con algo de cal. Nada que pueda curar un cáncer.',ic:'tube'},
   cobro:{n:'Letrero del pozo',d:'"Pozo de la Sanación. Entrada 100 pesos. Alcaldía de Barichara." Alguien gana con el milagro.',ic:'paper'},
@@ -1974,28 +1978,28 @@ const CASE3={
  },
  R:{
   pozo:{
-   agua:{mirar:'Agua verde y muy fría. En el fondo brillan monedas que han tirado los peregrinos.',uv:'Nada brilla en el agua.',kit:['agua','Analizas el agua: agua común de quebrada, con algo de cal disuelta. Nada que pueda curar un cáncer.'],cam:'Fotografías el pozo.'},
-   exvotos:{mirar:'El árbol está lleno de muletas, fotos de enfermos y cintas de colores. Cada objeto es una promesa.',uv:'Nada.',kit:'Nada que analizar.',cam:'Fotografías el árbol de los exvotos. Hay muletas de niños.'},
-   letrero:{mirar:['cobro','Un letrero nuevo: "Pozo de la Sanación. Entrada 100 pesos. Alcaldía de Barichara." Alguien gana con el milagro.'],uv:'Nada.',kit:'Pintura fresca.',cam:'Fotografías el letrero.'},
-   cascada:{mirar:'Una caída de agua pequeña. El agua baja del páramo, igual que en todas las quebradas de la región.',uv:'Nada.',kit:'Agua común.',cam:'Fotografías la cascada.'}
+   agua:{mirar:'Agua verde y muy fría. En el fondo brillan monedas que han tirado los peregrinos.',uv:'Nada brilla en el agua.',kit:['agua','Analizas el agua: agua común de quebrada, con algo de cal disuelta. Nada que pueda curar un cáncer.']},
+   exvotos:{mirar:'El árbol está lleno de fotos de enfermos, cintas de colores y muletas. Algunas son de niños. Cada objeto es una promesa.',uv:'Nada.',kit:'Nada que analizar.'},
+   letrero:{mirar:['cobro','Un letrero nuevo: "Pozo de la Sanación. Entrada 100 pesos. Alcaldía de Barichara." Alguien gana con el milagro.'],uv:'Nada.',kit:'Pintura fresca.'},
+   cascada:{mirar:'Una caída de agua pequeña. El agua baja del páramo, igual que en todas las quebradas de la región.',uv:'Nada.',kit:'Agua común.'}
   },
   consultorio:{
-   escritorio:{mirar:'cmp',uv:'cmp',kit:'cmp',cam:'cmp'},
-   archivador:{mirar:['historia','En el archivador está la historia clínica No. 2208 de Doña Carmenza: "Carcinoma gástrico avanzado. Pronóstico: tres meses." Con este número puedes pedir el archivo del puesto de salud.'],uv:'Nada.',kit:'Óxido.',cam:'Fotografías el archivador.'},
-   radiografia:{mirar:'Una radiografía de estómago con una etiqueta: "C. Mantilla". La mancha es pequeña, pero tú no eres médico.',uv:['etiqueta','Con la luz UV se ve el pegante viejo: la etiqueta fue despegada y pegada otra vez encima de otro nombre.'],kit:'Acetato de radiografía.',cam:'Fotografías la radiografía.'},
-   diploma:{mirar:'Diploma de la Universidad Industrial de Santander, 1961. Doctor Hernán Prada Ardila.',uv:'Nada.',kit:'Nada.',cam:'Fotografías el diploma.'}
+   escritorio:{mirar:'cmp',uv:'cmp',kit:'cmp'},
+   archivador:{mirar:['historia','En el archivador está la historia clínica No. 2208 de Doña Carmenza: "Carcinoma gástrico avanzado. Pronóstico: tres meses." Con este número puedes pedir el archivo del puesto de salud.'],uv:'Nada.',kit:'Óxido.'},
+   radiografia:{mirar:'Una radiografía de estómago con una etiqueta: "C. Mantilla". La mancha es pequeña, pero tú no eres médico.',uv:['etiqueta','Con la luz UV se ve el pegante viejo: la etiqueta fue despegada y pegada otra vez encima de otro nombre.'],kit:'Acetato de radiografía.'},
+   diploma:{mirar:'Diploma de la Universidad Industrial de Santander, 1961. Doctor Hernán Prada Ardila.',uv:'Nada.',kit:'Nada.'}
   },
   casac:{
-   cafe:{mirar:['pastillas','En el tarro del café, debajo de los granos, hay un frasco de pastillas: ranitidina, de una droguería de Bucaramanga. Es medicina para la úlcera.'],uv:'Huellas de dedos recientes en la tapa.',kit:['pastillas','Analizas el polvo blanco mezclado con el café: ranitidina molida.'],cam:'Fotografías el tarro.'},
-   mesa:{mirar:['viajes','Entre las cuentas de la casa hay tres tiquetes de bus Barichara–Bucaramanga a nombre de Lucía, de marzo y abril.'],uv:'Nada.',kit:'Nada.',cam:'Fotografías la mesa.'},
-   altar:{mirar:'Un altar casero con la foto de un señor de bigote y dos velas. "Mi difunto Ernesto", dice una nota.',uv:'Nada.',kit:'Cera.',cam:'Fotografías el altar.'},
-   fogon:{mirar:'Un fogón de leña todavía tibio. Aquí Lucía prepara el café de su mamá cada mañana.',uv:'Nada.',kit:'Ceniza.',cam:'Fotografías el fogón.'}
+   cafe:{mirar:['pastillas','En el tarro del café, debajo de los granos, hay un frasco de pastillas: ranitidina, de una droguería de Bucaramanga. Es medicina para la úlcera.'],uv:'Huellas de dedos recientes en la tapa.',kit:['pastillas','Analizas el polvo blanco mezclado con el café: ranitidina molida.']},
+   mesa:{mirar:['viajes','Entre las cuentas de la casa hay tres tiquetes de bus Barichara–Bucaramanga a nombre de Lucía, de marzo y abril.'],uv:'Nada.',kit:'Nada.'},
+   altar:{mirar:'Un altar casero con la foto de un señor de bigote y dos velas. "Mi difunto Ernesto", dice una nota.',uv:'Nada.',kit:'Cera.'},
+   fogon:{mirar:'Un fogón de leña todavía tibio. Aquí Lucía prepara el café de su mamá cada mañana.',uv:'Nada.',kit:'Ceniza.'}
   },
   archivo:{
-   cajas:{mirar:['copia','En una caja marcada "1988" encuentras la copia al carbón de la historia 2208. Dice algo distinto: "Úlcera gástrica. Pendiente biopsia."'],uv:'Nada.',kit:'Papel viejo.',cam:'Fotografías las cajas.'},
-   libro:{mirar:['registro','El libro de registro del laboratorio: la biopsia 4471 es de "C. Mantilla de Girón". La de Doña Carmenza era la 4417. Alguien confundió los números.'],uv:'Nada.',kit:'Tinta.',cam:'Fotografías la página del libro.'},
-   telegrama:{mirar:['telegrama','Un telegrama del laboratorio de Bucaramanga, de abril: "Error de rotulado en biopsias 4417 y 4471. Favor corregir diagnósticos."'],uv:'Nada.',kit:'Papel de telégrafo.',cam:'Fotografías el telegrama.'},
-   estantes:{mirar:'Historias clínicas de medio siglo. Nadie viene aquí desde hace años.',uv:'Nada.',kit:'Polvo.',cam:'Una foto del archivo.'}
+   cajas:{mirar:['copia','En una caja marcada "1988" encuentras la copia al carbón de la historia 2208. Dice algo distinto: "Úlcera gástrica. Pendiente biopsia."'],uv:'Nada.',kit:'Papel viejo.'},
+   libro:{mirar:['registro','El libro de registro del laboratorio: la biopsia 4471 es de "C. Mantilla de Girón". La de Doña Carmenza era la 4417. Alguien confundió los números.'],uv:'Nada.',kit:'Tinta.'},
+   telegrama:{mirar:['telegrama','Un telegrama del laboratorio de Bucaramanga, de abril: "Error de rotulado en biopsias 4417 y 4471. Favor corregir diagnósticos."'],uv:'Nada.',kit:'Papel de telégrafo.'},
+   estantes:{mirar:'Historias clínicas de medio siglo. Nadie viene aquí desde hace años.',uv:'Nada.',kit:'Polvo.'}
   }
  },
  WIT:{
@@ -2027,7 +2031,7 @@ const CASE3={
   {k:'tecito',n:'El cafecito',d:'Doña Carmenza mencionó el café que le preparaba su hija.',h:'La mujer curada se acuerda de un detalle sin darse cuenta.'},
   {k:'segunda',n:'Segunda opinión',d:'Lucía admitió que llevó los papeles a otro médico.',h:'La hija dice que siempre creyó. ¿Será cierto?'},
   {k:'sinerror',n:'Ojo de archivista',d:'Comparaste las historias clínicas sin equivocarte.',h:'Compara los documentos con calma: cada error cuesta tiempo.'},
-  {k:'muletas',n:'Las muletas',d:'Fotografiaste el árbol de los exvotos.',h:'Junto al pozo hay algo que merece una foto.'},
+  {k:'muletas',n:'Las muletas',d:'Encontraste muletas de niños en el árbol de los exvotos.',h:'Junto al pozo hay un árbol lleno de promesas.'},
   {k:'todas',n:'Todas las mentiras',d:'Expusiste todas las contradicciones de los testigos.',h:'Todavía hay declaraciones que no cuadran.'},
   {k:'limpio',n:'Interrogatorio limpio',d:'Ningún testigo perdió paciencia por una prueba equivocada.',h:'Acusa solo cuando estés seguro.'},
   {k:'temprano',n:'Antes de las once',d:'Terminaste la investigación antes de las 11:00 a.m.',h:'Un buen promotor no necesita toda la mañana.'},
@@ -2109,7 +2113,7 @@ function popayan(){return `<rect width="400" height="260" fill="url(#skyP)"/><pa
  <rect x="170" y="40" width="60" height="150" fill="#f8f6f0"/><path d="M166 40l34-24 34 24z" fill="#a85a3a"/><rect x="190" y="70" width="20" height="30" rx="10" fill="#3a3a3a"/>${scaffold(160,40,80,150)}
  <rect y="198" width="400" height="62" fill="#9a9a92"/>`}
 Object.assign(ART,{capillac:()=>DEFS2+DEFS4+capillaC(),celda:()=>DEFS2+DEFS4+celda(),taller:()=>DEFS2+DEFS4+taller(),despacho:()=>DEFS2+DEFS4+despacho()});
-Object.assign(UVL,{capillac:`<rect x="124" y="190" width="22" height="6" fill="#7affc0" opacity=".5"/>`,celda:'',taller:`<path d="M232 186l-8 10M240 186l8 10" stroke="#9affd0" stroke-width="3"/><circle cx="252" cy="190" r="12" fill="url(#uvg)" opacity=".6"/>`,despacho:''});
+Object.assign(UVL,{capillac:`<rect x="124" y="190" width="22" height="6" fill="#7affc0" opacity=".5"/>`,celda:'',taller:`<path d="M232 186l-8 10M240 186l8 10" stroke="#9affd0" stroke-width="3"/><circle cx="252" cy="190" r="12" fill="url(#uvg)" opacity=".6"/>`,despacho:`<rect x="311" y="152.5" width="58" height="15" fill="#0c2a2a" opacity=".85"/><text x="340" y="158.6" text-anchor="middle" font-family="Special Elite,monospace" font-size="4.3" fill="#b8ffe0">1:30 Luz en el taller</text><text x="340" y="165" text-anchor="middle" font-family="Special Elite,monospace" font-size="4.3" fill="#b8ffe0">4:10 Se apaga</text>`});
 const CASE4={
  key:'da_c4',first:'capillac',start:13*60,end:17*60,evName:'vísperas',early:180,board:'despacho',
  lock:{scene:'taller',ev:'diario',msg:['Taller','No sabes dónde queda el taller. Tal vez sor Clara lo menciona en algún lado.']},
@@ -2122,7 +2126,7 @@ const CASE4={
  gameOver:'Demasiadas conclusiones sin fundamento. El arzobispo te agradece tus servicios. Sor Clara sigue amaneciendo con las manos heridas.',
  summary:'Las heridas de sor Clara eran quemaduras de la soda cáustica con la que hacía jabón de noche, sin guantes. La soda no duele al principio y la quemadura aparece horas después. La Madre Leonor lo sabía y calló para salvar la capilla con las limosnas.',
  next:'Siguiente: Capítulo 5, La Virgen de la mina (Marmato, 1989).',
- actFlags:{'capillac.alcancia.cam':'limosnas'},pressFlags:{'clara1':'tibias','rosario2':'andamios'},
+ actFlags:{'capillac.alcancia.mirar':'limosnas'},pressFlags:{'clara1':'tibias','rosario2':'andamios'},
  EV:{
   manchas:{n:'Tela del reclinatorio',d:'Las manchas no son solo sangre: tienen restos de piel quemada y son muy alcalinas.',ic:'tube'},
   horario:{n:'Horario del convento',d:'Completas 9:00 p.m. Silencio hasta laudes, 5:30 a.m. Nadie sale de su celda.',ic:'clock'},
@@ -2132,7 +2136,7 @@ const CASE4={
   cuentas:{n:'Libro de limosnas',d:'Antes de las heridas: 2.000 pesos al mes. Después: más de 400.000.',ic:'letter'},
   presupuesto:{n:'Presupuesto de la capilla',d:'El arquitecto calcula 3 millones de pesos para reparar la capilla dañada por el terremoto.',ic:'paper'},
   receta:{n:'Nota del médico',d:'"Quemaduras químicas en ambas palmas. Suspender contacto con soda." Firmada por el doctor Muñoz, guardada en el cajón de la Madre.',ic:'paper'},
-  registro:{n:'Registro de la portera',d:'"1:30 a.m. Luz en el taller. 4:10 a.m. Se apaga." La noche de las primeras heridas.',ic:'clock'},
+  registro:{n:'Registro de la portera',d:'"1:30 a.m. Luz en el taller. 4:10 a.m. Se apaga." La noche de las primeras heridas. El renglón estaba borrado.',ic:'clock'},
   noche:{n:'La noche reconstruida',d:'Sor Clara rezó en su celda, bajó al taller a la 1:30 y revolvió la olla de jabón sin guantes hasta las 4. A las 5:30, en laudes, aparecieron las heridas.',ic:'cross'},
   confesion:{n:'Confesión de la Madre Leonor',d:'Admite que sabía que eran quemaduras y calló por las limosnas.',ic:'cross'}
  },
@@ -2145,28 +2149,28 @@ const CASE4={
  },
  R:{
   capillac:{
-   reclinatorio:{mirar:'El reclinatorio de sor Clara. Encima hay un paño blanco con manchas cafés y rojizas.',uv:'Las manchas brillan distinto a la sangre bajo la luz UV.',kit:['manchas','Analizas el paño: hay sangre, pero también restos de piel quemada. El pH es muy alcalino, como si hubiera tocado algo cáustico.'],cam:'Fotografías el paño.'},
-   alcancia:{mirar:'Una alcancía nueva: "Limosna para la reconstrucción de la capilla". Está pesada.',uv:'Nada.',kit:'Nada que analizar.',cam:'Fotografías la alcancía. Al lado, un aviso: "Visitas a sor Clara: domingos de 10 a 12".'},
-   tablero:{mirar:['horario','El horario del convento: Completas a las 9:00 p.m. Silencio hasta laudes, a las 5:30 a.m. Nadie sale de su celda en la noche.'],uv:'Nada.',kit:'Tiza.',cam:'Fotografías el horario.'},
-   grietas:{mirar:'Grietas del terremoto de 1983. Un andamio de madera sostiene el techo desde hace seis años.',uv:'Nada.',kit:'Cal y polvo.',cam:'Fotografías el andamio.'}
+   reclinatorio:{mirar:'El reclinatorio de sor Clara. Encima hay un paño blanco con manchas cafés y rojizas.',uv:'Las manchas brillan distinto a la sangre bajo la luz UV.',kit:['manchas','Analizas el paño: hay sangre, pero también restos de piel quemada. El pH es muy alcalino, como si hubiera tocado algo cáustico.']},
+   alcancia:{mirar:'Una alcancía nueva y pesada: "Limosna para la reconstrucción de la capilla". Al lado, un aviso: "Visitas a sor Clara: domingos de 10 a 12".',uv:'Nada.',kit:'Nada que analizar.'},
+   tablero:{mirar:['horario','El horario del convento: Completas a las 9:00 p.m. Silencio hasta laudes, a las 5:30 a.m. Nadie sale de su celda en la noche.'],uv:'Nada.',kit:'Tiza.'},
+   grietas:{mirar:'Grietas del terremoto de 1983. Un andamio de madera sostiene el techo desde hace seis años.',uv:'Nada.',kit:'Cal y polvo.'}
   },
   celda:{
-   cama:{mirar:['diario','Debajo de la almohada hay un diario. Una página dice: "La Madre me encomendó la penitencia del jabón en el taller, de noche, sin que nadie sepa. Lo hago con las manos desnudas, por humildad." Ahora sabes dónde queda el taller.'],uv:'Nada.',kit:'Nada.',cam:'Fotografías la cama.'},
-   palangana:{mirar:'Una palangana con agua. Huele a jabón fuerte.',uv:'Nada.',kit:'Agua jabonosa muy alcalina. Arde en los ojos.',cam:'Fotografías la palangana.'},
-   crucifijo:{mirar:'Un crucifijo de madera, gastado de tanto tocarlo.',uv:'Nada.',kit:'Madera.',cam:'Fotografías el crucifijo.'},
-   mesita:{mirar:'tl',uv:'tl',kit:'tl',cam:'tl'}
+   cama:{mirar:['diario','Debajo de la almohada hay un diario. Una página dice: "La Madre me encomendó la penitencia del jabón en el taller, de noche, sin que nadie sepa. Lo hago con las manos desnudas, por humildad." Ahora sabes dónde queda el taller.'],uv:'Nada.',kit:'Nada.'},
+   palangana:{mirar:'Una palangana con agua. Huele a jabón fuerte.',uv:'Nada.',kit:'Agua jabonosa muy alcalina. Arde en los ojos.'},
+   crucifijo:{mirar:'Un crucifijo de madera, gastado de tanto tocarlo.',uv:'Nada.',kit:'Madera.'},
+   mesita:{mirar:'tl',uv:'tl',kit:'tl'}
   },
   taller:{
-   olla:{mirar:'Una olla de cobre enorme con jabón a medio cuajar. La pala de madera está gastada en el mango.',uv:'Nada.',kit:'Jabón de ceniza y soda. Todavía quema.',cam:'Fotografías la olla.'},
-   soda:{mirar:'Un frasco con una calavera dibujada y la palabra "SODA".',uv:'Hay salpicaduras secas alrededor del frasco.',kit:['lejia','Es soda cáustica. Quema la piel sin doler al principio: la herida aparece horas después.'],cam:'Fotografías el frasco.'},
-   guantes:{mirar:['guantes','Dos pares de guantes de caucho cuelgan de un clavo. Están nuevos, sin estrenar.'],uv:'Nada.',kit:'Caucho.',cam:'Fotografías los guantes.'},
-   jabones:{mirar:'Jabones envueltos en papel: "Jabón del Convento de Santa Clara. 300 pesos."',uv:'Nada.',kit:'Jabón común.',cam:'Fotografías los jabones.'}
+   olla:{mirar:'Una olla de cobre enorme con jabón a medio cuajar. La pala de madera está gastada en el mango.',uv:'Nada.',kit:'Jabón de ceniza y soda. Todavía quema.'},
+   soda:{mirar:'Un frasco con una calavera dibujada y la palabra "SODA".',uv:'Hay salpicaduras secas alrededor del frasco.',kit:['lejia','Es soda cáustica. Quema la piel sin doler al principio: la herida aparece horas después.']},
+   guantes:{mirar:['guantes','Dos pares de guantes de caucho cuelgan de un clavo. Están nuevos, sin estrenar.'],uv:'Nada.',kit:'Caucho.'},
+   jabones:{mirar:'Jabones envueltos en papel: "Jabón del Convento de Santa Clara. 300 pesos."',uv:'Nada.',kit:'Jabón común.'}
   },
   despacho:{
-   libro:{mirar:['cuentas','El libro de limosnas. Antes de las heridas: 2.000 pesos al mes. Después: más de 400.000.'],uv:'Nada.',kit:'Tinta.',cam:'Fotografías el libro.'},
-   carta:{mirar:['presupuesto','Una carta del arquitecto: reparar la capilla dañada por el terremoto cuesta 3 millones de pesos.'],uv:'Nada.',kit:'Papel.',cam:'Fotografías la carta.'},
-   cajon:{mirar:['receta','En el cajón, debajo de unos rosarios, una nota del doctor Muñoz: "Quemaduras químicas en ambas palmas. Suspender contacto con soda."'],uv:'Nada.',kit:'Nada.',cam:'Fotografías la nota.'},
-   registro:{mirar:['registro','El registro de la portera, la noche de las primeras heridas: "1:30 a.m. Luz en el taller. 4:10 a.m. Se apaga."'],uv:'Nada.',kit:'Tinta.',cam:'Fotografías el registro.'}
+   libro:{mirar:['cuentas','El libro de limosnas. Antes de las heridas: 2.000 pesos al mes. Después: más de 400.000.'],uv:'Nada.',kit:'Tinta.'},
+   carta:{mirar:['presupuesto','Una carta del arquitecto: reparar la capilla dañada por el terremoto cuesta 3 millones de pesos.'],uv:'Nada.',kit:'Papel.'},
+   cajon:{mirar:['receta','En el cajón, debajo de unos rosarios, una nota del doctor Muñoz: "Quemaduras químicas en ambas palmas. Suspender contacto con soda."'],uv:'Nada.',kit:'Nada.'},
+   registro:{mirar:'El registro de la portera. En la noche de las primeras heridas falta un renglón: lo borraron con cuidado, pero el papel quedó raspado.',uv:['registro','La tinta borrada vuelve a verse con la luz UV: "1:30 a.m. Luz en el taller. 4:10 a.m. Se apaga." Alguien quiso que nadie lo leyera.'],kit:'Tinta.'}
   }
  },
  WIT:{
@@ -2198,7 +2202,7 @@ const CASE4={
   {k:'tibias',n:'Manos tibias',d:'Sor Clara describió lo que siente en la noche: exactamente lo que hace la soda.',h:'Pregúntale a sor Clara cómo se sienten las heridas.'},
   {k:'andamios',n:'Los andamios',d:'La portera admitió a dónde va el dinero.',h:'La portera dice algo sobre las limosnas que no es del todo cierto.'},
   {k:'ordenperfecto',n:'Noche exacta',d:'Reconstruiste la noche sin equivocarte.',h:'Ordena la noche con calma: cada error cuesta tiempo.'},
-  {k:'limosnas',n:'Visitas de domingo',d:'Fotografiaste la alcancía y el aviso de visitas.',h:'En la capilla hay algo que vale la pena fotografiar.'},
+  {k:'limosnas',n:'Visitas de domingo',d:'Viste la alcancía y el aviso de visitas.',h:'En la capilla alguien está recogiendo plata.'},
   {k:'todas',n:'Todas las mentiras',d:'Expusiste todas las contradicciones de los testigos.',h:'Todavía hay declaraciones que no cuadran.'},
   {k:'limpio',n:'Interrogatorio limpio',d:'Ningún testigo perdió paciencia por una prueba equivocada.',h:'Acusa solo cuando estés seguro.'},
   {k:'temprano',n:'Antes de las cuatro',d:'Terminaste la investigación antes de las 4:00 p.m.',h:'Un buen promotor no necesita toda la tarde.'},
@@ -2277,7 +2281,7 @@ function casaE(o){o=o||{};return `<rect width="400" height="260" fill="#8a6a4a"/
  <rect x="330" y="120" width="60" height="76" fill="#5a3a5a"/><rect x="330" y="116" width="60" height="8" fill="#e8e0d0"/>
  ${o.family?[0,1,2,3,4,5].map(i=>miner(70+i*40,206,1.4,{c:['#3a4a5a','#5a3a3a','#3a5a3a'][i%3]})).join('')+'<ellipse cx="250" cy="148" rx="18" ry="6" fill="#c8a040"/>':''}`}
 Object.assign(ART,{bocamina:()=>DEFS2+DEFS5+bocamina(),galeria:()=>DEFS2+DEFS5+galeria(),oficina:()=>DEFS2+DEFS5+oficina(),casae:()=>DEFS2+DEFS5+casaE()});
-Object.assign(UVL,{bocamina:'',galeria:`<path d="${VEIN}" fill="none" stroke="#9affd0" stroke-width="1.5" opacity=".6"/><path d="M188 120l6 30M210 110l-4 50M196 170l8 20" stroke="#c8ffe6" stroke-width="2"/>`,oficina:`<rect x="196" y="137" width="14" height="4" fill="#9affd0" transform="rotate(-4 203 145)"/>`,casae:''});
+Object.assign(UVL,{bocamina:'',galeria:`<path d="${VEIN}" fill="none" stroke="#9affd0" stroke-width="1.5" opacity=".6"/><path d="M188 120l6 30M210 110l-4 50M196 170l8 20" stroke="#c8ffe6" stroke-width="2"/>`,oficina:`<ellipse cx="203" cy="142" rx="20" ry="9" fill="url(#uvg)" opacity=".7"/><rect x="177" y="121" width="52" height="15" fill="#0c2a2a" opacity=".8"/><text x="203" y="127.4" text-anchor="middle" font-family="Special Elite,monospace" font-size="4.3" fill="#b8ffe0">CAMBIAR URGENTE</text><text x="203" y="133.6" text-anchor="middle" font-family="Special Elite,monospace" font-size="4.3" fill="#b8ffe0">LOS PUNTALES</text>`,casae:''});
 const CASE5={
  key:'da_c5',first:'bocamina',start:6*60,end:10*60,evName:'la peregrinación',early:180,board:'oficina',
  lock:{scene:'galeria',ev:'foto',msg:['Galería','No sabes en qué parte de la mina está la imagen.']},
@@ -2297,7 +2301,7 @@ const CASE5={
   mineral:{n:'Análisis de la veta',d:'La figura es una veta de cuarzo con cristales de pirita, que brillan con la luz.',ic:'tube'},
   angulo:{n:'Tu foto de la veta',d:'Con la lámpara desde abajo a la derecha, la veta parece una figura con manto. Desde cualquier otro ángulo es solo roca.',ic:'photo'},
   puntales:{n:'Puntales podridos',d:'La madera de los puntales caídos está comida por el comején.',ic:'bucket'},
-  informe:{n:'Informe de inspección',d:'Tres meses antes del derrumbe: "Cambiar urgente los puntales de la galería norte." Con un sello: NO ENVIAR.',ic:'letter'},
+  informe:{n:'Informe de inspección',d:'Tres meses antes del derrumbe: "Cambiar urgente los puntales de la galería norte." Lo taparon con un sello: NO ENVIAR.',ic:'letter'},
   turno:{n:'Bitácora de turnos',d:'"2:05 p.m. Ruidos en el techo, galería norte. Capataz ordena seguir." "2:10 p.m. Tapasco saca al personal sin autorización."',ic:'clock'},
   comunicado:{n:'Comunicado de prensa',d:'"Milagro en Marmato: la Virgen protege a los mineros de La Esperanza." Escrito por la compañía el mismo día.',ic:'paper'},
   cuaderno:{n:'Cuaderno de Ever',d:'"Crujió el techo a las 2:05. Le dije a Jairo y me mandó a seguir. A las 2:10 saqué a los muchachos. A las 2:14 se cayó todo."',ic:'letter'},
@@ -2313,28 +2317,28 @@ const CASE5={
  },
  R:{
   bocamina:{
-   altar:{mirar:['foto','En el altarcito está la famosa foto. Al respaldo dice: "Galería norte, nivel 3". Se nota que la luz de la lámpara viene de abajo y por la derecha. Ahora sabes dónde buscar.'],uv:'Nada.',kit:'Cera.',cam:'Fotografías el altarcito.'},
-   letrero:{mirar:['licencia','Junto al letrero hay un aviso descolorido del Ministerio de Minas: "Licencia de seguridad vencida desde 1987".'],uv:'Nada.',kit:'Pintura vieja.',cam:'Fotografías el letrero.'},
-   vagoneta:{mirar:'Una vagoneta oxidada con restos de roca. Nada raro.',uv:'Brillitos de pirita entre la roca.',kit:'Roca con pirita.',cam:'Fotografías la vagoneta.'},
-   entrada:{mirar:'La boca de la mina. Del fondo sale un aire frío y húmedo.',uv:'Nada.',kit:'Tierra.',cam:'Fotografías la entrada.'}
+   altar:{mirar:['foto','En el altarcito está la famosa foto. Al respaldo dice: "Galería norte, nivel 3". Se nota que la luz de la lámpara viene de abajo y por la derecha. Ahora sabes dónde buscar.'],uv:'Nada.',kit:'Cera.'},
+   letrero:{mirar:['licencia','Junto al letrero hay un aviso descolorido del Ministerio de Minas: "Licencia de seguridad vencida desde 1987".'],uv:'Nada.',kit:'Pintura vieja.'},
+   vagoneta:{mirar:'Una vagoneta oxidada con restos de roca. Nada raro.',uv:'Brillitos de pirita entre la roca.',kit:'Roca con pirita.'},
+   entrada:{mirar:'La boca de la mina. Del fondo sale un aire frío y húmedo.',uv:'Nada.',kit:'Tierra.'}
   },
   galeria:{
-   veta:{mirar:'luz',uv:'luz',kit:['mineral','Raspas un poco de la veta: es cuarzo con cristales de pirita. Brillan cuando les da la luz.'],cam:'luz'},
-   puntales:{mirar:'Puntales de madera partidos por la mitad. Sostenían el techo.',uv:'Nada.',kit:['puntales','La madera está comida por el comején. Estos puntales debieron cambiarse hace años.'],cam:'Fotografías los puntales rotos.'},
-   derrumbe:{mirar:'Toneladas de roca donde hace un mes trabajaban doce hombres.',uv:'Nada.',kit:'Roca común.',cam:'Fotografías el derrumbe.'},
-   casco:{mirar:'Un casco amarillo abandonado. Por dentro tiene escrito "E. Tapasco" y una estampita de la Virgen del Carmen, la de los mineros.',uv:'Nada.',kit:'Polvo.',cam:'Fotografías el casco.'}
+   veta:{mirar:'luz',uv:'luz',kit:['mineral','Raspas un poco de la veta: es cuarzo con cristales de pirita. Brillan cuando les da la luz.']},
+   puntales:{mirar:'Puntales de madera partidos por la mitad. Sostenían el techo.',uv:'Nada.',kit:['puntales','La madera está comida por el comején. Estos puntales debieron cambiarse hace años.']},
+   derrumbe:{mirar:'Toneladas de roca donde hace un mes trabajaban doce hombres.',uv:'Nada.',kit:'Roca común.'},
+   casco:{mirar:'Un casco amarillo abandonado. Por dentro tiene escrito "E. Tapasco" y una estampita de la Virgen del Carmen, la de los mineros.',uv:'Nada.',kit:'Polvo.'}
   },
   oficina:{
-   informe:{mirar:['informe','Un informe de inspección de tres meses antes: "Cambiar urgente los puntales de la galería norte." Tiene un sello rojo: NO ENVIAR.'],uv:'El sello rojo es reciente: la tinta todavía brilla.',kit:'Tinta de sello.',cam:'Fotografías el informe.'},
-   bitacora:{mirar:['turno','La bitácora del día del derrumbe: "2:05 p.m. Ruidos en el techo, galería norte. Capataz ordena seguir." "2:10 p.m. Tapasco saca al personal sin autorización."'],uv:'Nada.',kit:'Tinta.',cam:'Fotografías la bitácora.'},
-   archivador:{mirar:'Planillas de producción. La meta de junio era 40% más alta que la de mayo.',uv:'Nada.',kit:'Papel.',cam:'Fotografías las planillas.'},
-   maquina:{mirar:['comunicado','En la máquina de escribir quedó una hoja: "Milagro en Marmato: la Virgen protege a los mineros de La Esperanza." Membrete de la compañía, fechado el mismo día del derrumbe.'],uv:'Nada.',kit:'Tinta.',cam:'Fotografías la hoja.'}
+   informe:{mirar:'Un informe de inspección de tres meses antes del derrumbe. Un sello rojo dice NO ENVIAR y tapa justo la recomendación. Debajo hay algo escrito, pero a simple vista no se lee.',uv:['informe','La tinta del sello se vuelve transparente con la luz UV. Debajo dice: "Cambiar urgente los puntales de la galería norte." La compañía lo sabía.'],kit:'Tinta de sello.'},
+   bitacora:{mirar:['turno','La bitácora del día del derrumbe: "2:05 p.m. Ruidos en el techo, galería norte. Capataz ordena seguir." "2:10 p.m. Tapasco saca al personal sin autorización."'],uv:'Nada.',kit:'Tinta.'},
+   archivador:{mirar:'Planillas de producción. La meta de junio era 40% más alta que la de mayo.',uv:'Nada.',kit:'Papel.'},
+   maquina:{mirar:['comunicado','En la máquina de escribir quedó una hoja: "Milagro en Marmato: la Virgen protege a los mineros de La Esperanza." Membrete de la compañía, fechado el mismo día del derrumbe.'],uv:'Nada.',kit:'Tinta.'}
   },
   casae:{
-   cuaderno:{mirar:['cuaderno','El cuaderno de Ever: "Crujió el techo a las 2:05. Le dije a Jairo y me mandó a seguir. A las 2:10 saqué a los muchachos. A las 2:14 se cayó todo."'],uv:'Nada.',kit:'Lápiz.',cam:'Fotografías el cuaderno.'},
-   carta:{mirar:['despido','Una carta de la compañía: Ever Tapasco queda despedido "por desobediencia". Fechada el día después del derrumbe.'],uv:'Nada.',kit:'Papel.',cam:'Fotografías la carta.'},
-   casco:{mirar:'El casco nuevo de Ever, sin estrenar. Ya no lo necesita.',uv:'Nada.',kit:'Plástico.',cam:'Fotografías el casco.'},
-   foto:{mirar:'Una foto de Ever con su esposa y tres niños, en la plaza de Marmato.',uv:'Nada.',kit:'Papel fotográfico.',cam:'Fotografías la foto familiar.'}
+   cuaderno:{mirar:['cuaderno','El cuaderno de Ever: "Crujió el techo a las 2:05. Le dije a Jairo y me mandó a seguir. A las 2:10 saqué a los muchachos. A las 2:14 se cayó todo."'],uv:'Nada.',kit:'Lápiz.'},
+   carta:{mirar:['despido','Una carta de la compañía: Ever Tapasco queda despedido "por desobediencia". Fechada el día después del derrumbe.'],uv:'Nada.',kit:'Papel.'},
+   casco:{mirar:'El casco nuevo de Ever, sin estrenar. Ya no lo necesita.',uv:'Nada.',kit:'Plástico.'},
+   foto:{mirar:'Una foto de Ever con su esposa y tres niños, en la plaza de Marmato.',uv:'Nada.',kit:'Papel fotográfico.'}
   }
  },
  WIT:{
@@ -2442,7 +2446,7 @@ function hotel(o){o=o||{};return `<rect width="400" height="260" fill="#d8c8a8"/
  ${o.bellini?`<g transform="translate(110 196) scale(1.5)"><path d="M-12 0L-9-30Q0-36 9-30L12 0z" fill="#16121a"/><path d="M-10-14h20" stroke="#8a2a6a" stroke-width="3"/><circle cx="0" cy="-35" r="6" fill="#d8b090"/><path d="M-5-40q5-4 10 0z" fill="#8a2a6a"/></g>`:''}`}
 function romeFinal(){return rome()+`<g transform="rotate(-4 170 186)">${[0,1,2,3,4].map(i=>`<rect x="${104+i*14}" y="${176-i*2}" width="40" height="18" fill="#efe4c8" stroke="#b8a888"/>`).join('')}</g><rect x="186" y="170" width="30" height="22" fill="#d8dce8" stroke="#8a8a9a"/><path d="M201 174q3 6 0 12q-3-6 0-12z" fill="#cfe8ff"><animate attributeName="opacity" values=".3;1;.3" dur="3s" repeatCount="indefinite"/></path><circle cx="201" cy="180" r="18" fill="url(#cglow)" opacity=".5"/>`}
 Object.assign(ART,{llanot:()=>DEFS2+DEFS3+DEFS5+DEFS6+llanoT({stage:true,camp:true}),carpa:()=>DEFS2+DEFS6+carpa(),observatorio:()=>DEFS2+DEFS5+DEFS6+observatorio(),hotel:()=>DEFS2+DEFS6+hotel()});
-Object.assign(UVL,{llanot:'',carpa:'',observatorio:`<rect x="330" y="126" width="34" height="24" fill="none" stroke="#9affd0" stroke-width="1.5"/><path d="M350 132q2 5 0 9q-2-4 0-9z" fill="#c8ffe6"/>`,hotel:`<rect x="186" y="140" width="28" height="10" fill="none" stroke="#9affd0" stroke-width="1.5"/>`});
+Object.assign(UVL,{llanot:'',carpa:'',observatorio:`<rect x="330" y="126" width="34" height="24" fill="none" stroke="#9affd0" stroke-width="1.5"/><path d="M350 132q2 5 0 9q-2-4 0-9z" fill="#c8ffe6"/>`,hotel:`<ellipse cx="361" cy="145" rx="16" ry="7" fill="url(#uvg)" opacity=".7"/><rect x="334" y="123" width="54" height="15" fill="#0c2a2a" opacity=".8"/><text x="361" y="129.4" text-anchor="middle" font-family="Special Elite,monospace" font-size="4.3" fill="#b8ffe0">QUE VARELA NO VEA</text><text x="361" y="135.6" text-anchor="middle" font-family="Special Elite,monospace" font-size="4.3" fill="#b8ffe0">LAS CARTAS</text>`});
 const CASE6={
  key:'da_c6',first:'llanot',start:8*60,end:12*60,evName:'el informe de Bellini',early:180,board:'hotel',
  lock:{scene:'hotel',ev:'placa',msg:['Hotel','Todavía no tienes motivos para revisar la habitación de Monseñor Bellini.']},
@@ -2465,7 +2469,7 @@ const CASE6={
   placa:{n:'La placa de Klaus',d:'Placa fotográfica del sol, 13 de mayo, 12:04. Junto al sol se ve una pequeña luz con forma de lágrima.',ic:'photo'},
   control:{n:'Placas de control',d:'Las otras placas del mismo paquete están limpias, y el lente no tiene rayones ni suciedad. No es un defecto.',ic:'tube'},
   cartas:{n:'Las cartas archivadas',d:'Cinco cartas de Boyacá, Mompox, Barichara, Popayán y Marmato. Todas describen una lágrima de luz. Sello: ARCHIVAR. NO TRAMITAR.',ic:'letter'},
-  orden:{n:'Telegrama de Bellini',d:'"Cerrar el caso Tatacoa como fraude antes del viernes. Que Varela no vea las cartas. B."',ic:'letter'},
+  orden:{n:'Telegrama de Bellini',d:'"Cerrar el caso Tatacoa como fraude antes del viernes. Que Varela no vea las cartas. B." Estaba tachado con tinta.',ic:'letter'},
   campana:{n:'Periódico La Nación',d:'Octavio Perdomo, candidato al Senado, aparece en primera página al lado de la tarima: "La Virgen está con el Huila".',ic:'paper'},
   confesion:{n:'Confesión de Perdomo',d:'Admite que le dio la fecha a Rosa Elvira y que organizó la jornada para su campaña.',ic:'cross'}
  },
@@ -2478,28 +2482,28 @@ const CASE6={
  },
  R:{
   llanot:{
-   tarima:{mirar:['pancarta','La pancarta de la tarima: "Gran jornada de oración. Patrocina: Movimiento Huila Unido". Es el movimiento político de Octavio Perdomo.'],uv:'Nada.',kit:'Lona y pintura.',cam:'Fotografías la tarima.'},
-   gente:{mirar:'enc',uv:'enc',kit:'enc',cam:'enc'},
-   sol:{mirar:'No puedes mirar el sol de frente. Después de dos segundos ya ves manchas de colores.',uv:'Nada útil.',kit:'Polvo fino en el aire.',cam:['halo','Fotografías el sol con un filtro oscuro. Está quieto. Alrededor se forma un halo de colores por el polvo del desierto.']},
-   cactus:{mirar:'Un cactus con flores rojas. Alguien le colgó un rosario.',uv:'Nada.',kit:'Savia.',cam:'Fotografías el cactus.'}
+   tarima:{mirar:['pancarta','La pancarta de la tarima: "Gran jornada de oración. Patrocina: Movimiento Huila Unido". Es el movimiento político de Octavio Perdomo.'],uv:'Nada.',kit:'Lona y pintura.'},
+   gente:{mirar:'enc',uv:'enc',kit:'enc'},
+   sol:{mirar:['halo','Miras el sol a través de un vidrio oscuro, para no quemarte los ojos. Está quieto. Alrededor se forma un halo de colores por el polvo del desierto.'],uv:'Nada útil.',kit:'Polvo fino en el aire.'},
+   cactus:{mirar:'Un cactus con flores rojas. Alguien le colgó un rosario.',uv:'Nada.',kit:'Savia.'}
   },
   carpa:{
-   mesa:{mirar:'Estampitas recién impresas: "Virgen del Sol, Tatacoa 1990". Al respaldo dice: "Cortesía de Huila Unido".',uv:'Nada.',kit:'Tinta de imprenta.',cam:'Fotografías las estampitas.'},
-   sobre:{mirar:['pago','Un sobre con 200.000 pesos y una nota: "Para la operación de su mamá. El 13 de mayo, al mediodía. O.P." La nota es de antes del sueño de Rosa Elvira.'],uv:'Nada.',kit:'Papel.',cam:'Fotografías el sobre.'},
-   gafas:{mirar:['gafas','Unas gafas de soldar viejas, con los vidrios casi negros. Con esto puesto solo se ve el sol, quieto, como un punto.'],uv:'Nada.',kit:'Vidrio oscuro.',cam:'Fotografías las gafas.'},
-   altar:{mirar:'Una imagen de la Virgen y dos velas. Debajo, la foto de una señora en una cama de hospital.',uv:'Nada.',kit:'Cera.',cam:'Fotografías el altar.'}
+   mesa:{mirar:'Estampitas recién impresas: "Virgen del Sol, Tatacoa 1990". Al respaldo dice: "Cortesía de Huila Unido".',uv:'Nada.',kit:'Tinta de imprenta.'},
+   sobre:{mirar:['pago','Un sobre con 200.000 pesos y una nota: "Para la operación de su mamá. El 13 de mayo, al mediodía. O.P." La nota es de antes del sueño de Rosa Elvira.'],uv:'Nada.',kit:'Papel.'},
+   gafas:{mirar:['gafas','Unas gafas de soldar viejas, con los vidrios casi negros. Con esto puesto solo se ve el sol, quieto, como un punto.'],uv:'Nada.',kit:'Vidrio oscuro.'},
+   altar:{mirar:'Una imagen de la Virgen y dos velas. Debajo, la foto de una señora en una cama de hospital.',uv:'Nada.',kit:'Cera.'}
   },
   observatorio:{
-   placa:{mirar:['placa','La placa del 13 de mayo, a las 12:04. El sol aparece quieto, redondo. Pero a su lado hay una pequeña luz con forma de lágrima.'],uv:['placa','Bajo la luz UV la emulsión de la placa está intacta: nadie la tocó. La lágrima de luz está ahí.'],kit:'No te atreves a tocar la emulsión.',cam:'Fotografías la placa.'},
-   placas:{mirar:'Cajas de placas fotográficas del mismo paquete, ordenadas por fecha.',uv:'Nada.',kit:['control','Revelas dos placas de control del mismo paquete: están limpias. Revisas el lente del telescopio: sin rayones ni suciedad. No es un defecto.'],cam:'Fotografías las cajas.'},
-   telescopio:{mirar:'Un telescopio refractor alemán con filtro solar. Klaus lo cuida como a un hijo.',uv:'Nada.',kit:'Lente limpio.',cam:'Fotografías el telescopio.'},
-   bitacora:{mirar:'La bitácora de Klaus, en alemán y en español: "13 de mayo, 12:04. Objeto luminoso junto al disco solar. Forma de gota. Duración: 3 segundos. Sin explicación."',uv:'Nada.',kit:'Tinta.',cam:'Fotografías la bitácora.'}
+   placa:{mirar:['placa','La placa del 13 de mayo, a las 12:04. El sol aparece quieto, redondo. Pero a su lado hay una pequeña luz con forma de lágrima.'],uv:['placa','Bajo la luz UV la emulsión de la placa está intacta: nadie la tocó. La lágrima de luz está ahí.'],kit:'No te atreves a tocar la emulsión.'},
+   placas:{mirar:'Cajas de placas fotográficas del mismo paquete, ordenadas por fecha.',uv:'Nada.',kit:['control','Revelas dos placas de control del mismo paquete: están limpias. Revisas el lente del telescopio: sin rayones ni suciedad. No es un defecto.']},
+   telescopio:{mirar:'Un telescopio refractor alemán con filtro solar. Klaus lo cuida como a un hijo.',uv:'Nada.',kit:'Lente limpio.'},
+   bitacora:{mirar:'La bitácora de Klaus, en alemán y en español: "13 de mayo, 12:04. Objeto luminoso junto al disco solar. Forma de gota. Duración: 3 segundos. Sin explicación."',uv:'Nada.',kit:'Tinta.'}
   },
   hotel:{
-   maletin:{mirar:['cartas','En el maletín de Bellini hay cinco cartas: del padre Gilberto en Mompox, de la hermana Rosario en Popayán, de un minero de Marmato, de Julián en Boyacá y de Barichara. Todas hablan de una lágrima de luz. Todas tienen un sello: ARCHIVAR. NO TRAMITAR.'],uv:'Nada.',kit:'Cuero.',cam:'Fotografías las cartas.'},
-   telegrama:{mirar:['orden','Un telegrama firmado "B": "Cerrar el caso Tatacoa como fraude antes del viernes. Que Varela no vea las cartas."'],uv:'Nada.',kit:'Papel.',cam:'Fotografías el telegrama.'},
-   periodico:{mirar:['campana','El periódico de hoy: Octavio Perdomo, candidato al Senado, sonríe junto a la tarima. Titular: "La Virgen está con el Huila". Las elecciones son en dos semanas.'],uv:'Nada.',kit:'Papel periódico.',cam:'Fotografías la primera página.'},
-   biblia:{mirar:'Una Biblia gastada. Entre las páginas hay una nota con la letra de Bellini: "¿Y si es verdad?"',uv:'Nada.',kit:'Papel.',cam:'Fotografías la nota.'}
+   maletin:{mirar:['cartas','En el maletín de Bellini hay cinco cartas: del padre Gilberto en Mompox, de la hermana Rosario en Popayán, de un minero de Marmato, de Julián en Boyacá y de Barichara. Todas hablan de una lágrima de luz. Todas tienen un sello: ARCHIVAR. NO TRAMITAR.'],uv:'Nada.',kit:'Cuero.'},
+   telegrama:{mirar:'Un telegrama firmado "B". Casi todo el mensaje está tachado con tinta negra. Solo se alcanza a leer: "antes del viernes".',uv:['orden','Bajo la luz UV se lee lo que hay debajo de la tinta: "Cerrar el caso Tatacoa como fraude antes del viernes. Que Varela no vea las cartas."'],kit:'Papel.'},
+   periodico:{mirar:['campana','El periódico de hoy: Octavio Perdomo, candidato al Senado, sonríe junto a la tarima. Titular: "La Virgen está con el Huila". Las elecciones son en dos semanas.'],uv:'Nada.',kit:'Papel periódico.'},
+   biblia:{mirar:'Una Biblia gastada. Entre las páginas hay una nota con la letra de Bellini: "¿Y si es verdad?"',uv:'Nada.',kit:'Papel.'}
   }
  },
  WIT:{
@@ -2568,12 +2572,12 @@ function encGo(){const y=[...ENCseen].filter(i=>ENC[i][2]).length,n=ENCseen.size
 
 /* ================= PISTAS FALSAS ================= */
 const FALSAS=[
- [['ventas','Cuaderno de ventas de velas','Doña Inés vendió más de 3.000 velas el último mes. Nadie gana tanto con el milagro como ella.','paper','nave','velas','mirar','Junto a las velas hay un cuaderno de ventas de Doña Inés: más de 3.000 velas el último mes. Nadie gana tanto con el milagro como ella.'],
+ [['ventas','Cuaderno de ventas de velas','Doña Inés vendió más de 3.000 velas el último mes. Nadie gana tanto con el milagro como ella.','paper','nave','velas','mirar','Junto a las velas hay un cuaderno de ventas de Doña Inés: más de 3.000 velas el último mes. Al lado, la alcancía está repleta de billetes. Nadie gana tanto con el milagro como ella.'],
   ['tinte','Frasco de tinte rojo','Un frasco vacío de tinte rojo para telas, escondido en el armario de la sacristía.','tube','sacristia','armario','mirar','Entre las casullas hay un frasco vacío de tinte rojo para telas. ¿Con esto pintaron las lágrimas?'],
   ['botas','Huellas junto al muro','Huellas de botas de caucho, del tamaño de las de Julián, junto al muro que da al camarín.','photo','patio','muro','mirar','Junto al muro hay huellas de botas de caucho, del tamaño de las de Julián. El muro da justo detrás del camarín.']],
  [['callos','Pies con callos','Las chanclas de Tomás están gastadísimas y él tiene callos gruesos en las plantas. ¿Su piel lo protege?','hole','cuarto','hamaca','mirar','Debajo de la hamaca hay unas chanclas gastadísimas. Tomás tiene callos gruesos en las plantas de los pies. ¿Será que su piel lo protege?'],
   ['gilberto','Recibo de la parroquia','El padre Gilberto le compró 50 botellas de "agua de la Candelaria" a Aníbal.','paper','muelle','canoa','mirar','En la canoa de Aníbal hay un recibo de la parroquia: el padre Gilberto le compró 50 botellas de "agua de la Candelaria".'],
-  ['bendicion','Letrero de la mesa','"Bendecida por el padre Gilberto", dice un letrero en la mesa de las botellas.','photo','plazam','botellas','cam','Fotografías la mesa. Hay un letrero escrito a mano: "Bendecida por el padre Gilberto".']],
+  ['bendicion','Letrero de la mesa','"Bendecida por el padre Gilberto", dice un letrero en la mesa de las botellas.','photo','plazam','botellas','mirar','Botellas con agua azulada: "Agua de la Candelaria. Protege del fuego. 500 pesos." Al lado hay un letrero escrito a mano: "Bendecida por el padre Gilberto".']],
  [['minerales','Agua de la cascada','El agua de la cascada tiene azufre y magnesio. Algunos dicen que esos minerales curan.','tube','pozo','cascada','kit','Analizas el agua de la cascada: tiene azufre y magnesio. En el pueblo dicen que esos minerales curan.'],
   ['promesa','Promesa en el altar','Nota de Carmenza: "Virgencita, si me curas, nunca vuelvo a tomar remedios de médico."','letter','casac','altar','mirar','En el altar hay una nota con la letra de Carmenza: "Virgencita, si me curas, nunca vuelvo a tomar remedios de médico."'],
   ['premio','Premio del doctor','El doctor Prada fue elegido mejor médico rural de Santander en 1985. Difícil creer que se equivoque.','paper','consultorio','diploma','mirar','Junto al diploma hay una placa: el doctor Prada fue elegido mejor médico rural de Santander en 1985. Difícil creer que se equivoque.']],
@@ -2603,7 +2607,7 @@ function openBoard(){const qs=DIC,evs=Object.keys(EV).filter(k=>S.found.has(k)),
   <div class="pz">${pins.map(k=>`<button class="chip" data-unpin="${i}:${k}" ${R?'disabled':''} id="pin-${i}-${k}"><i></i>${esc(EV[k].n)}</button>`).join('')}${R?'':`<button class="fix${BD.sel?' arm':''}" data-pin="${i}" id="fix-${i}">${BD.sel?'Fijar aquí':'Toca una prueba primero'}</button>`}</div>
   ${r?`<div class="qm ${r.c==='g'?'good':r.c==='y'?'mid':''}"><b>${lab[r.c][1]}.</b> ${r.m}</div>`:''}</div>`}).join('')}</div>
  <h2 style="font-size:16px;margin:16px 0 8px">Tus pruebas</h2>
- <div class="pols">${evs.map(k=>`<button class="pol${BD.sel===k?' sel':''}" data-sel="${k}" id="pol-${k}" ${R?'disabled':''}><span class="ic"><svg viewBox="0 0 34 34">${ICON[EV[k].ic]}</svg></span><b>${esc(EV[k].n)}</b><span>${esc(EV[k].d)}</span></button>`).join('')}</div>
+ <div class="pols">${evs.map(k=>`<button class="pol${BD.sel===k?' sel':''}" data-sel="${k}" id="pol-${k}" ${R?'disabled':''}>${evIc(k)}<b>${esc(EV[k].n)}</b><span>${esc(EV[k].d)}</span></button>`).join('')}</div>
  <div class="row" style="position:sticky;bottom:-20px;background:#170a09;padding:10px 0;z-index:3">${R?`<span class="score">${S.pts} de 8 · ${S.pts>=5?'Dictamen aceptado':'Dictamen rechazado'}</span><span class="sp"></span><button class="tb gold" data-x="bdCont">Continuar</button>`:`<span class="small">${Object.keys(BD.ans).length} de ${qs.length} respondidas</span><span class="sp"></span><button class="tb" data-x="hint">Roma</button><button class="tb" data-x="close">Cerrar</button><button class="tb gold" data-x="bdGo" ${ready?'':'disabled'}>Presentar al obispo</button>`}</div></div>`);
  $('ms').classList.add('wide');requestAnimationFrame(drawStrings)}
 function drawStrings(){const box=$('tb2'),sv=$('strings');if(!box||!sv)return;const br=box.getBoundingClientRect();sv.setAttribute('width',box.scrollWidth);sv.setAttribute('height',box.scrollHeight);let p='';
@@ -2684,7 +2688,7 @@ $('bMus').addEventListener('click',()=>{au();MUS.on=!MUS.on;try{localStorage.set
 
 const COACH=[
  {el:'#stage',t:'La escena',p:'Esta es la escena del caso. Los puntos dorados son cosas que puedes examinar. Toca uno con la herramienta que tengas elegida.'},
- {el:'#tools',t:'Tus herramientas',p:'Lupa, luz UV, química y cámara. Cada una revela cosas distintas. Debajo de cada una ves cuántos minutos gasta: piensa bien cuál usar.'},
+ {el:'#tools',t:'Tus herramientas',p:'La lupa encuentra, y si algo vale la pena le toma la foto. La luz UV muestra lo que alguien borró o escondió. La química dice de qué está hecho. Debajo de cada una ves cuántos minutos gasta.'},
  {el:'#locs',t:'Los lugares',p:'Puedes moverte entre varios lugares. Cambiar de lugar no gasta tiempo; solo las acciones. Algunos empiezan cerrados hasta que encuentres cómo entrar.'},
  {el:'#tbar',t:'El tiempo',p:'Esta barra se llena con cada acción. Cuando llegue al final, empieza {EV} y ya no podrás examinar la escena. Te avisaremos cuando te queden pocas acciones.'},
  {el:'#log',t:'Tus notas',p:'Aquí aparece lo que descubres. Cada prueba nueva queda guardada en el Expediente.'},
@@ -2774,6 +2778,14 @@ function zoomShow(key,tool,done){const h=SCENES[S.scene].hs[key];if(!h||S.phase!
  const put=u=>{if(tok!==ZM.tok||!u)return;const im=d.querySelector('img');if(im)im.src=u};
  const dz=d3Zoom(key,tool,round);if(dz){dz.then(put);return}
  if(PX.on)pxStatic(svg,round?84:112,round?84:74,{k:40,dither:12,sat:1.15}).then(put);else put('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))}
+/* cuando la lupa encuentra algo que vale la pena, Lucas le toma la foto solo */
+function photoSnap(key,ev){ZM.ph=1;setTimeout(()=>{ZM.ph=0},600);setTimeout(()=>{if(S.phase!==1||S.closed)return;snd.shutter();const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');zoomShow(key,'cam',false);const z=$('zoom'),tk=ZM.tok;if(!z)return;if(ev&&EV[ev])z.querySelector('.zl').textContent=EV[ev].n;
+ setTimeout(()=>{if(ZM.tok!==tk||!z.isConnected)return;const a=z.getBoundingClientRect(),b=$('bExp').getBoundingClientRect();if(D3.red||!z.animate||!b.width){zoomHide();return}const g=z.cloneNode(true);g.id='';Object.assign(g.style,{position:'fixed',left:a.left+'px',top:a.top+'px',right:'auto',width:z.offsetWidth+'px',animation:'none',zIndex:60,pointerEvents:'none'});document.body.appendChild(g);zoomHide();
+  const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;g.animate([{transform:'rotate(-2.5deg)',opacity:1},{transform:`translate(${dx*.4}px,${dy*.4-40}px) rotate(6deg) scale(.7)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) rotate(14deg) scale(.12)`,opacity:.3}],{duration:620,easing:'cubic-bezier(.4,0,.7,1)'}).onfinish=()=>{g.remove();const e=$('bExp');e.classList.remove('gotph');void e.offsetWidth;e.classList.add('gotph')}},1900)},420)}
+/* foto real de cada prueba para el cuaderno y el tablero */
+function evPhoto(k){if(!PX.on||!window.DA_BG)return null;const at=(sc,key,uv)=>{const u=window.DA_BG['z.'+sc+'.'+key];if(!u)return null;const h=SCENES[sc].hs[key],x0=Math.max(0,Math.min(296,h[0]-52)),y0=Math.max(0,Math.min(188,h[1]-36));return{u,uv,x:Math.round((h[0]-x0)/104*100),y:Math.round((h[1]-y0)/72*100)}};
+ if(k==='angulo')return at('galeria','veta');for(const t of['mirar','uv'])for(const sc in R)for(const key in R[sc]){const r=R[sc][key][t];if(Array.isArray(r)&&r[0]===k)return at(sc,key,t==='uv')}return null}
+function evIc(k){const p=evPhoto(k);return p?`<span class="ic ph${p.uv?' phuv':''}"><img alt="" src="data:image/webp;base64,${p.u}" style="object-position:${p.x}% ${p.y}%"></span>`:`<span class="ic"><svg viewBox="0 0 34 34">${ICON[EV[k].ic]}</svg></span>`}
 function zoomMark(){const z=$('zoom');if(z&&!z.querySelector('.zok')){const s=document.createElement('span');s.className='zok';s.textContent='✓';z.appendChild(s)}}
 
 /* ================= LUZ SEGÚN LA HORA ================= */
@@ -2856,7 +2868,7 @@ const PZ=[
  {t:'maze',n:10,seed:41,sc:'despacho',at:[70,62,16],name:'Plano del claustro',title:'El claustro de noche',intro:'Sor Clara bajaba al taller cada noche sin que nadie la viera. Encuentra el camino desde su celda hasta el taller por los pasillos del claustro.',skin:'cloister',th:[35,80],goal:'Taller'},
  {t:'maze',n:10,seed:93,fog:true,sc:'galeria',at:[300,80,16],name:'Galerías viejas',title:'Las galerías abandonadas',intro:'Ever conoce un túnel viejo que baja al nivel 3. Solo tienes la luz de tu lámpara: encuentra la salida antes de que se apague el ánimo.',skin:'mine',th:[50,110],goal:'Nivel 3'},
  {t:'flow',lv:'c6',sc:'observatorio',at:[200,36,16],name:'Carta estelar',title:'Las constelaciones de Klaus',intro:'Klaus te reta antes de mostrarte su placa: une cada par de estrellas del mismo color, sin cruzar líneas y cubriendo todo el cielo.',skin:'star',th:[90,200]}];
-PZ.forEach((P,i)=>{if(!P)return;const c=CASES[i];c.SCENES[P.sc].hs.reto=P.at;c.R[P.sc].reto={mirar:'pz',uv:'pz',kit:'pz',cam:'pz'};c.SECRETS.push({k:'mente',n:'Mente lúcida',d:`Resolviste el acertijo: ${P.title.toLowerCase()}.`,h:'En algún rincón de la escena hay un acertijo esperando.'})});
+PZ.forEach((P,i)=>{if(!P)return;const c=CASES[i];c.SCENES[P.sc].hs.reto=P.at;c.R[P.sc].reto={mirar:'pz',uv:'pz',kit:'pz'};c.SECRETS.push({k:'mente',n:'Mente lúcida',d:`Resolviste el acertijo: ${P.title.toLowerCase()}.`,h:'En algún rincón de la escena hay un acertijo esperando.'})});
 var PZS=null;
 const fmtS=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function pzNow(){return(S.pzAcc||0)+(PZS&&PZS.open?performance.now()-PZS.t0:0)}
@@ -2966,7 +2978,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.tar
   if(!IQ.picking&&$('ms').querySelector('.stmt .q')){const x={ArrowLeft:'prev',ArrowRight:'next',p:'press',P:'press',e:'present',E:'present'}[k];if(x){const b=$('ms').querySelector(`[data-x=${x}]`);if(b&&!b.disabled){e.preventDefault();b.click()}}}return}
  if($('title').classList.contains('on'))return;
  if(k==='x'||k==='X'){$('bExp').click();return}if(k==='r'||k==='R'){$('bHint').click();return}
- if(S.phase===1&&!S.closed&&!S.busy){const i='1234'.indexOf(k);if(i>=0){au();S.tool=TOOLS[i].t;snd.click();renderTools();renderStage();return}
+ if(S.phase===1&&!S.closed&&!S.busy){const i='123'.indexOf(k);if(i>=0){au();S.tool=TOOLS[i].t;snd.click();renderTools();renderStage();return}
   if(k==='q'||k==='w'||k==='Q'||k==='W'){const ks=Object.keys(SCENES).filter(s=>!isLocked(s));let j=ks.indexOf(S.scene)+(k.toLowerCase()==='w'?1:-1);j=(j+ks.length)%ks.length;au();snd.click();goTo(ks[j])}}});
 
 /* ================= GUARDADO AUTOMÁTICO ================= */
@@ -2980,7 +2992,7 @@ setInterval(saveNow,2000);addEventListener('pagehide',saveNow);document.addEvent
 function renderCont(){const b=$('bCont');if(!b)return;const d=saveRead();if(!d||!CASES[d.ci]){b.style.display='none';$('bPlay').classList.add('gold');return}
  const cs=CASES[d.ci],t=cs.start+(d.S.m||0),h=Math.floor(t/60),mi=t%60,ph=['Escena','Testigos','Dictamen'][(d.S.phase||1)-1];
  b.innerHTML=`Continuar partida<small>Capítulo ${d.ci+1}: ${esc(CHAPS[d.ci].t)} · ${ph} · ${h>12?h-12:h}:${String(mi).padStart(2,'0')} ${h<12?'a.m.':'p.m.'}</small>`;b.style.display='';$('bPlay').classList.remove('gold')}
-function resumeSave(){const d=saveRead();if(!d)return;au();closeM();loadCase(d.ci);Object.assign(S,d.S);S.busy=false;S.fat=S.fat||{};const g=d.g||{};
+function resumeSave(){const d=saveRead();if(!d)return;au();closeM();loadCase(d.ci);Object.assign(S,d.S);S.busy=false;if(!TOOLS.some(t=>t.t===S.tool))S.tool='mirar';S.fat=S.fat||{};const g=d.g||{};
  if(g.EXP)EXP=g.EXP;expMsg=g.expMsg||'';if(g.CMPF)CMPF=g.CMPF;cmpMsg=g.cmpMsg||'';if(g.TLorder)TLorder=g.TLorder;tlMsg=g.tlMsg||'';if(g.LUZ)LUZ=g.LUZ;luzMsg=g.luzMsg||'';if(g.ENCseen)ENCseen=g.ENCseen;encMsg=g.encMsg||'';if(g.BD)BD=g.BD;
  $('title').classList.remove('on');renderWatch();renderSeals();renderPhase();renderTools();renderProg();renderStage();if(typeof renderBar==='function')renderBar();
  if(d.log)$('log').innerHTML=d.log;renderHintBtn();renderExpBadge();SAVE.on=true;SAVE.last='';snd.bell();musicStart(S.phase===2?7:S.phase===3?8:CI);if(S.phase===3)openBoard();toast('Partida recuperada')}

@@ -2,7 +2,7 @@
 
 Juego de misterio para navegador. Eres el padre Lucas Varela, el abogado del diablo del Vaticano, e investigas seis supuestos milagros en la Colombia de finales de los ochenta.
 
-Examina las escenas con lupa, luz UV, química y cámara, interroga a los testigos y arma tu dictamen.
+Examina las escenas con lupa, luz UV y química, interroga a los testigos y arma tu dictamen.
 
 **Jugar:** https://xmiguelestrada1998x-eng.github.io/Devils-Advocate/
 
