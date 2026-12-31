@@ -342,6 +342,11 @@ body.px .hdr .pxi{width:136px;height:136px}.hdr svg{width:124px;height:124px}
 .zoom.t-cam{background:#f4f0e6;padding:6px 6px 24px;box-shadow:0 8px 20px #000c;transform:rotate(-2.5deg)}
 .zoom.t-cam .zl{bottom:4px;background:none;border:0;box-shadow:none;color:#2a1a0e;font-family:'Special Elite',monospace;font-weight:400}
 @media(max-width:860px){.zoom.t-cam{width:54%;z-index:8}}.zoom.t-cam img{animation:devel 1s ease-out}@keyframes devel{0%{filter:brightness(2.6) saturate(0)}100%{filter:none}}
+#uvtip{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 0;padding:8px 10px;text-align:left;cursor:pointer;background:#241634;color:#efe6ff;border:2px solid #9a78f0;border-radius:0;font:16px/1.35 'EB Garamond',serif;position:relative;animation:uvin .35s ease-out}
+#uvtip[hidden]{display:none}#uvtip:before{content:'';position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;background:#241634;border-left:2px solid #9a78f0;border-top:2px solid #9a78f0;transform:rotate(45deg)}
+#uvtip img{width:46px;height:46px;flex:none;image-rendering:pixelated;background:#3a2650}#uvtip span{flex:1;min-width:0}#uvtip b{display:block;font:700 12px 'PXF',sans-serif;color:#c9b0ff;letter-spacing:.03em}#uvtip i{font:700 20px/1 'PXF',sans-serif;color:#c9b0ff;padding:6px 4px;align-self:flex-start}
+@keyframes uvin{from{opacity:0;transform:translateY(-6px)}}.tool.call{animation:uvcall 1.3s ease-in-out infinite}@keyframes uvcall{50%{box-shadow:0 0 0 3px #a98bff,0 0 20px #9a78f0aa}}
+@media(prefers-reduced-motion:reduce){#uvtip{animation:none}.tool.call{animation:none;box-shadow:0 0 0 3px #a98bff}}
 .gotph{animation:gotph .5s}@keyframes gotph{40%{transform:scale(1.12);filter:brightness(1.5)}}
 .ic.ph{overflow:hidden;padding:0}.ic.ph img{width:100%;height:100%;object-fit:cover;display:block}.ic.phuv img{filter:grayscale(1) brightness(.75) sepia(1) hue-rotate(205deg) saturate(3.4)}
 .pol .ic.ph{height:104px}.nb .ev .ic.ph{padding:4px 4px 12px;width:74px;height:78px}
@@ -419,6 +424,7 @@ body.px .hdr .pxi{width:136px;height:136px}.hdr svg{width:124px;height:124px}
     </div>
     <div class="side">
       <div class="tools" id="tools"></div>
+      <button type="button" id="uvtip" hidden></button>
       <div class="note" id="log"></div>
       <div class="prog"><span id="pEv"></span><span id="pCt"></span></div>
       <div class="acts">
@@ -1374,9 +1380,9 @@ function renderBoard(){$('stage').classList.remove('locked');const sc=$('scap');
 $('svgw').addEventListener('click',e=>{const c=e.target.closest('.wcard');if(!c||S.phase!==2)return;au();snd.click();DQ.picking=false;IQ={w:c.dataset.wb,i:0,reply:'',picking:false,mood:'neutral'};if(!tutSeen)tutStart();else interrog()});
 function renderPhase(){renderBar();$('stage').classList.toggle('uvmode',S.tool==='uv'&&S.phase===1);const names=['Escena','Testigos','Dictamen'];$('steps').innerHTML=names.map((n,i)=>`<span class="${i+1===S.phase?'on':i+1<S.phase?'done':''}"><b>${i+1<S.phase?'✓':i+1}</b>${n}</span>`).join('');
  $('tools').style.display=S.phase===1?'':'none';$('locs').style.display=S.phase===1?'':'none';$('bDic').textContent=['Terminar investigación','Ir al dictamen','Dictamen'][S.phase-1];}
-function toPhase2(timeout){if(timeout)buzz(300);zoomHide();musicStart(7);S.phase=2;S.closed=true;S.busy=false;if(timeout)snd.toll();else snd.bell();renderPhase();renderStage();renderWatch();closeM();
+function toPhase2(timeout){uvTipHide();if(timeout)buzz(300);zoomHide();musicStart(7);S.phase=2;S.closed=true;S.busy=false;if(timeout)snd.toll();else snd.bell();renderPhase();renderStage();renderWatch();closeM();
  log(timeout?C.p2.tt:'Fase 2: testigos',(timeout?C.p2.tx:C.p2.nt)+C.p2.body)}
-function renderTools(){$('stage').classList.toggle('uvmode',S.tool==='uv'&&S.phase===1);$('tools').innerHTML=TOOLS.map(t=>`<button class="tool${S.tool===t.t?' on':''}" data-t="${t.t}">${t.svg}${t.n}<em>${COST[t.t]} min</em></button>`).join('')}
+function renderTools(){$('stage').classList.toggle('uvmode',S.tool==='uv'&&S.phase===1);$('tools').innerHTML=TOOLS.map(t=>`<button class="tool${S.tool===t.t?' on':''}${t.t==='uv'&&UVTIP.on&&S.tool!=='uv'?' call':''}" data-t="${t.t}">${t.svg}${t.n}<em>${COST[t.t]} min</em></button>`).join('')}
 function renderProg(){$('pEv').textContent=`Pruebas: ${evReal()} de ${EVCOUNT}`;$('pCt').textContent=`Contradicciones: ${S.contra.size}`}
 function log(h,t,newEv){$('log').innerHTML=`<div class="h">${esc(h)}</div><p>${esc(t)}</p>${newEv?`<span class="new">Nueva prueba: ${esc(EV[newEv].n)}</span>`:''}`;const sc=$('scap');if(sc){sc.innerHTML=`<b>${esc(h)}</b>${esc(t)}${newEv?`<br><span class="new">Nueva prueba: ${esc(EV[newEv].n)}</span>`:''}<i>Toca para ocultar</i>`;sc.classList.toggle('off',S.phase!==1||$('title').classList.contains('on'));sc.scrollTop=0}}
 function evPop(k){const e=EV[k];if(!e)return;let d=$('evpop');if(!d){d=document.createElement('div');d.id='evpop';document.body.appendChild(d);d.addEventListener('click',()=>d.classList.remove('on'))}
@@ -1410,14 +1416,20 @@ $('stage').addEventListener('click',e=>{const h=e.target.closest('.hs');if(!h||S
  log(label,{mirar:'Examinas de cerca...',uv:'Apagas las velas cercanas y enciendes la lámpara...',kit:'Preparas los reactivos y esperas la reacción...'}[tool]);
  const nf=C.actFlags[id]&&!S.flags.has(C.actFlags[id]);if(nf)S.flags.add(C.actFlags[id]);
  spend(c);setTimeout(()=>{S.busy=false;if(Array.isArray(r)){const nw=gain(r[0]);if(nw){zoomMark();if(tool==='mirar')photoSnap(key,r[0])}log(label,r[1],nw?r[0]:null)}else{log(label,r||'No encuentras nada útil con esa herramienta.');if(nf&&tool==='mirar')photoSnap(key,null)}renderStage();renderProg();checkClose()},tool==='kit'?1300:800)});
+/* caso 1: la primera vez que entras a una sala donde la luz UV sirve, Lucas lo piensa en voz alta */
+const UVTIP={on:false,T:{nave:['nave.rostro','El rostro de la Virgen sigue húmedo. La luz UV muestra por dónde corrió un líquido, aunque ya no se vea.'],camarin:['camarin.tubo','A ese tubo le hicieron un arreglo hace poco. La luz UV muestra huellas de manos que no se ven a simple vista.'],sacristia:['sacristia.balde','¿Un balde en una sacristía? Si algo le salpicó, la luz UV lo muestra.']}};
+function uvTipHide(){const e=$('uvtip');if(!e||!UVTIP.on)return;UVTIP.on=false;e.hidden=true;document.querySelectorAll('.tool.call').forEach(b=>b.classList.remove('call'))}
+function uvTip(){uvTipHide();const t=UVTIP.T[S.scene];if(CI!==0||!t||S.phase!==1||S.closed||coachI>=0||$('title').classList.contains('on')||$('coach').classList.contains('on'))return;S.uvt=S.uvt||new Set();if(S.uvt.has(S.scene)||S.done.has(t[0]+'.uv')||END-START-S.m<COST.uv)return;
+ S.uvt.add(S.scene);if(S.tool==='uv')return;UVTIP.on=true;const e=$('uvtip');e.innerHTML=`<img alt="" src="${headURL('lucas','neutral')}"><span><b>Luz UV</b>${t[1]}</span><i aria-label="Cerrar">×</i>`;e.hidden=false;renderTools()}
+$('uvtip').addEventListener('click',()=>{snd.click();uvTipHide()});
 function goTo(l){if(S.busy||S.closed||l===S.scene)return;zoomHide();S.scene=l;renderStage();const sw=$('svgw');sw.classList.remove('fadein');void sw.offsetWidth;sw.classList.add('fadein');
- log(SCENES[l].name,C.sceneIntro[l]);checkClose()}
+ log(SCENES[l].name,C.sceneIntro[l]);checkClose();uvTip()}
 $('scap').addEventListener('click',()=>$('scap').classList.add('off'));
 $('svgw').addEventListener('pointerover',e=>{const h=e.target.closest&&e.target.closest('.hs'),w=$('svgw');let l=w.querySelector('.hlab');if(!h||e.pointerType==='touch'||S.phase!==1){if(l)l.remove();return}const d=SCENES[S.scene].hs[h.dataset.h];if(!d)return;if(!l){l=document.createElement('div');l.className='hlab';w.appendChild(l)}const p=stagePt(d[0],d[1]-Math.max(d[2],18)-2);l.style.left=p.l;l.style.top=p.t;l.textContent=hsName(h.dataset.h)+(S.seen.has(S.scene+'.'+h.dataset.h)?' ✓':'')});
 $('svgw').addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('.hs')){const l=$('svgw').querySelector('.hlab');if(l)l.remove()}});
 $('stage').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('locs').addEventListener('click',e=>{const b=e.target.closest('.loc');if(!b||b.disabled)return;au();snd.click();goTo(b.dataset.l)});
-$('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(!b)return;au();snd.click();S.tool=b.dataset.t;renderTools();renderStage()});
+$('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(!b)return;au();snd.click();S.tool=b.dataset.t;if(S.tool==='uv')uvTipHide();renderTools();renderStage()});
 
 /* ---------------- MODALES ---------------- */
 function openM(html){$('ms').classList.remove('wide','iqfull');$('ms').innerHTML=html;$('m').classList.add('on');$('ms').scrollTop=0}
@@ -1887,7 +1899,7 @@ const CASE1={key:'da_c1',first:'nave',start:14*60,end:18*60,evName:'la misa',ear
 WIT.ernesto.st[3].confYes='Iban a cerrarla, padre. Cuarenta años de mi vida en esta iglesia. Bauticé a medio pueblo aquí... Sí, fui yo. La manguera, el almagre, todo. Solo quería que la gente volviera.';
 WIT.ernesto.st[3].confNo='Eso no prueba nada. Las cartas se escriben y se olvidan.';
 const CASES=[CASE1,CASE2];
-function loadCase(i){CI=i;if(PX.on)d3Pack(i+1);C=CASES[i];({EV,EVCOUNT,SCENES,R,WIT,DIC,SECRETS,INTRO,OUTRO}=C);START=C.start;END=C.end+(OPT.dif==='h'?60:OPT.dif==='x'?-30:0);HINTMAX=OPT.dif==='h'?4:OPT.dif==='x'?1:2;EXP={};expMsg='';
+function loadCase(i){uvTipHide();S.uvt=new Set();CI=i;if(PX.on)d3Pack(i+1);C=CASES[i];({EV,EVCOUNT,SCENES,R,WIT,DIC,SECRETS,INTRO,OUTRO}=C);START=C.start;END=C.end+(OPT.dif==='h'?60:OPT.dif==='x'?-30:0);HINTMAX=OPT.dif==='h'?4:OPT.dif==='x'?1:2;EXP={};expMsg='';
  const pat={};for(const k in WIT)pat[k]=WIT[k].pat+(OPT.dif==='h'?1:0);S.pm=Object.assign({},pat);S.newEv=0;setTimeout(renderExpBadge,0);
  Object.assign(S,{scene:C.first,tool:'mirar',found:new Set(),contra:new Set(),pressed:new Set(),seal:3,seen:new Set(),done:new Set(),m:0,busy:false,closed:false,pat,flags:new Set(),wrong:false,phase:1,wl:999,pzOpen:false,pzDone:false,pzT:0,pzStars:0,pzAcc:0,wrongN:0,expTries:0,cmpOpened:false,cmpErr:false,tlOpened:false,tlErr:false});CMPF=new Set();cmpMsg='';TLorder=[];tlMsg='';LUZ={ang:40,alt:'arriba'};luzMsg='';S.luzTries=0;ENCseen=new Set();encMsg='';BD={sel:null,ans:{},pins:{},res:null};S.fooled=0;S.sus=new Set();S.pts=0;S.fat={};LUCAS.scene=null;S.hints=0;S.lastHint='';S.hint=null;setTimeout(renderHintBtn,0);
  $('letterBody').innerHTML=C.letter;$('hdrSub').textContent=C.header;
@@ -2701,7 +2713,7 @@ function coachShow(){const c=COACH[coachI],el=document.querySelector(c.el);if(!e
   tip.innerHTML=`<div class="n">CÓMO INVESTIGAR · ${coachI+1} DE ${COACH.length}</div><h3>${c.t}</h3><p>${c.p.replace('{EV}',C.evName||'el evento')}</p><div class="row"><button class="tb" id="cSkip">Saltar</button><span class="sp"></span><button class="tb gold" id="cNext">${coachI<COACH.length-1?'Siguiente':'¡A investigar!'}</button></div>`;
   const below=r.bottom+12,th=tip.offsetHeight;tip.style.top=(below+th<innerHeight?below:Math.max(10,r.top-th-12))+'px';
   $('cNext').onclick=()=>{snd.click();coachI++;if(coachI>=COACH.length)coachEnd();else coachShow()};$('cSkip').onclick=coachEnd})}
-function coachEnd(){coachI=-1;$('coach').classList.remove('on');try{localStorage.setItem('da_tut_scene','1')}catch(e){}scrollTo({top:0,behavior:'instant'})}
+function coachEnd(){coachI=-1;$('coach').classList.remove('on');try{localStorage.setItem('da_tut_scene','1')}catch(e){}scrollTo({top:0,behavior:'instant'});setTimeout(uvTip,500)}
 addEventListener('resize',()=>{if(coachI>=0)coachShow()});
 $('bHelp').addEventListener('click',()=>{au();snd.click();if(S.phase===1&&!$('title').classList.contains('on'))coachStart();else if(S.phase===2){tutI=0;tutShow()}});
 
@@ -2978,7 +2990,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.tar
   if(!IQ.picking&&$('ms').querySelector('.stmt .q')){const x={ArrowLeft:'prev',ArrowRight:'next',p:'press',P:'press',e:'present',E:'present'}[k];if(x){const b=$('ms').querySelector(`[data-x=${x}]`);if(b&&!b.disabled){e.preventDefault();b.click()}}}return}
  if($('title').classList.contains('on'))return;
  if(k==='x'||k==='X'){$('bExp').click();return}if(k==='r'||k==='R'){$('bHint').click();return}
- if(S.phase===1&&!S.closed&&!S.busy){const i='123'.indexOf(k);if(i>=0){au();S.tool=TOOLS[i].t;snd.click();renderTools();renderStage();return}
+ if(S.phase===1&&!S.closed&&!S.busy){const i='123'.indexOf(k);if(i>=0){au();S.tool=TOOLS[i].t;if(S.tool==='uv')uvTipHide();snd.click();renderTools();renderStage();return}
   if(k==='q'||k==='w'||k==='Q'||k==='W'){const ks=Object.keys(SCENES).filter(s=>!isLocked(s));let j=ks.indexOf(S.scene)+(k.toLowerCase()==='w'?1:-1);j=(j+ks.length)%ks.length;au();snd.click();goTo(ks[j])}}});
 
 /* ================= GUARDADO AUTOMÁTICO ================= */
@@ -2997,7 +3009,7 @@ function resumeSave(){const d=saveRead();if(!d)return;au();closeM();loadCase(d.c
  $('title').classList.remove('on');renderWatch();renderSeals();renderPhase();renderTools();renderProg();renderStage();if(typeof renderBar==='function')renderBar();
  if(d.log)$('log').innerHTML=d.log;renderHintBtn();renderExpBadge();SAVE.on=true;SAVE.last='';snd.bell();musicStart(S.phase===2?7:S.phase===3?8:CI);if(S.phase===3)openBoard();toast('Partida recuperada')}
 $('bCont').addEventListener('click',resumeSave);
-$('bStart').addEventListener('click',()=>{au();snd.bell();SAVE.on=true;SAVE.last='';$('title').classList.remove('on');musicStart(CI);let ts=false;try{ts=localStorage.getItem('da_tut_scene')==='1'}catch(e){}if(CI===0&&!ts)setTimeout(coachStart,500);log(C.startLog[0],C.startLog[1])});
+$('bStart').addEventListener('click',()=>{au();snd.bell();SAVE.on=true;SAVE.last='';$('title').classList.remove('on');musicStart(CI);let ts=false;try{ts=localStorage.getItem('da_tut_scene')==='1'}catch(e){}if(CI===0)setTimeout(ts?uvTip:coachStart,ts?1200:500);log(C.startLog[0],C.startLog[1])});
 loadCase(0);renderMusBtn();renderCont();
 try{if(localStorage.getItem('da_gomap')){localStorage.removeItem('da_gomap');showChapters()}}catch(e){}
 }
